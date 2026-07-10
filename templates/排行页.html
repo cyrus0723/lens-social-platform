@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排行页</title>
+
+    <!-- <link rel="stylesheet" href="css/project.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/博客导航.css"> -->
+    <link rel="stylesheet" href="../static/css/rankstyle.css">
+    <link rel="icon" type="../static/image/ico" href="../static/image/therion.png">
+    <script src="../static/js/lens.js"></script>
+
+    <!-- 引入刚刚下载的 ECharts 文件 -->
+    <meta charset="utf-8" />
+    <script src="../static/js/echarts.min.js"></script>
+    <style>
+        /* * {
+            border: 1px solid black;
+        } */
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div id="导航栏" class="top">
+            <a href="/" target="">排行页</a>
+            <a href="/lens/1" target="">详情页</a>
+            <a href="/lens/chart" target="">图表页</a>
+            <a href="/lens/table" target="">表格页</a>
+            {% if not session.get('user_id') %}
+            <a href="/auth/login" target="_self" style="color:#198ef6;float: right;font-size: 14px;">登录</a>
+            {% else %}
+            <a href="/users/{{session.get('user_id')}}" target="_self"
+                style="color:#198ef6;float: right;font-size: 14px;">主页</a>
+            {% endif %}
+        </div>
+        <div class="logo">
+            <img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="图片未加载">
+            <div class="search">
+                <form class="" id="" action="/search" method="post">
+                    <input id="keyword" name="keyword" type="text" value="请输入搜索关键词">
+                    <input id="search" type="submit" hidefocus="true" value="搜索">
+                </form>
+            </div>
+        </div>
+        <div class="index">
+            <a href="">主页</a>
+            >
+            <a href="">项目</a>
+            >
+            <a href="">中关村镜头排行榜</a>
+            >
+            <a href="">镜头热度排行榜</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="sidebar">
+            <div id="_j_fold_tab" class="sidebar__module">
+                <div class="sidebar__head">
+                    <h3>数据看板</h3>
+                    <a href="/lens/chart">更多数据>></a>
+                </div>
+                <div id="pie"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('pie'));
+
+                    // 指定图表的配置项和数据
+                    var option = {
+
+                        title: {
+                            text: '镜头卡口类型统计',
+                            subtext: '数据来源于热门镜头TOP50',
+                            left: 'center',
+                            top: 'top',
+                        },
+                        tooltip: {
+                            trigger: 'item'
+                        },
+                        legend: {
+                            left: 'center',
+                            top: 'bottom'
+                        },
+                        series: [
+                            {
+                                name: '镜头卡口',
+                                type: 'pie',
+                                radius: '35%',
+                                data: [
+                                    { name: '索尼E卡口', value: 15 },
+                                    { name: '佳能RF卡口', value: 11 },
+                                    { name: '尼康Z卡口', value: 6 },
+                                    { name: '佳能EF卡口', value: 6 },
+                                    { name: '索尼FE卡口', value: 5 },
+                                    { name: '其他卡口', value: 7 }
+                                ],
+                                emphasis: {
+                                    itemStyle: {
+                                        shadowBlur: 10,
+                                        shadowOffsetX: 0,
+                                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                                    }
+                                }
+                            }
+                        ]
+                    };
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+                <div id="bar"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('bar'));
+
+                    // 指定图表的配置项和数据
+                    var option = {
+                        title: {
+                            text: '镜头焦段统计',
+                            subtext: '数据来源于热门镜头TOP50',
+                            left: 'center',
+                            top: 'top',
+                        },
+                        tooltip: {
+                        },
+                        xAxis: {
+                            data: ['广角', '标准', '长焦']
+                        },
+                        yAxis: {
+                            type: 'value'
+                        },
+                        series: [
+                            {
+                                data: [
+                                    7,
+                                    {
+                                        value: 25,
+                                        itemStyle: {
+                                            color: '#a90000'
+                                        }
+                                    },
+                                    18
+                                ],
+                                type: 'bar'
+                            }
+                        ]
+                    };
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+                <div id="boxplot"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('boxplot'));
+
+                    // 指定图表的配置项和数据
+                    var option = {
+                        title: {
+                            text: '价格统计',
+                            left: 'center',
+                            top: 'top',
+                        },
+                        dataset: [
+                            {
+                                // prettier-ignore
+                                source: [
+                                    [1299, 5490, 16999, 26999, 899, 2500, 15888, 3299, 14999, 14499, 7999, 5220, 7990, 6999, 13999, 7490, 8499, 3298, 12499, 14299, 6899, 7999, 11300, 12799, 6580, 4099, 11880, 8699, 7880, 799, 5799, 5499, 5149, 4399, 6480, 3599, 4499, 2999, 2599, 8899, 8899, 13300, 2850, 17779, 8990, 1599, 2499, 15599, 5399, 18999]
+                                ]
+                            },
+                            {
+                                transform: {
+                                    type: 'boxplot',
+                                    config: { itemNameFormatter: '价格' }
+                                }
+                            },
+                            {
+                                fromDatasetIndex: 1,
+                                fromTransformResult: 1
+                            }
+                        ],
+                        tooltip: {
+                            trigger: 'item',
+                            axisPointer: {
+                                type: 'shadow'
+                            }
+                        },
+                        grid: {
+                            left: '20%',
+                            right: '10%',
+                            bottom: '10%'
+                        },
+                        xAxis: {
+                            type: 'category',
+                            boundaryGap: true,
+                            nameGap: 30,
+                            splitArea: {
+                                show: false
+                            },
+                            splitLine: {
+                                show: false
+                            }
+                        },
+                        yAxis: {
+                            type: 'value',
+                            name: '人民币/元',
+                            splitArea: {
+                                show: true
+                            }
+                        },
+                        series: [
+                            {
+                                name: 'boxplot',
+                                type: 'boxplot',
+                                datasetIndex: 1
+                            },
+                            {
+                                name: 'outlier',
+                                type: 'scatter',
+                                datasetIndex: 2
+                            }
+                        ]
+                    };
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+            </div>
+
+            <div class="sidebar__module">
+                <div class="sidebar__head">
+                    <h3>镜头新品推荐</h3>
+                </div>
+                <ul class="side-pro-list">
+                    <li>
+                        <a href="" title="尼康尼克尔 Z 600mm f/6.3 VR S">尼康尼克尔 Z 600mm f/6.3 VR S</a>
+                    </li>
+                    <li>
+                        <a href="" title="星曜 AF50mm F1.4 【套餐一】标配+星曜多层UV镜">星曜 AF50mm F1.4 【套餐一】标配+星曜多层UV镜</a>
+                    </li>
+                    <li>
+                        <a href="" title="星曜 AF50mm F1.4 官方标配">星曜 AF50mm F1.4 官方标配</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1972825.shtml">远光YGEHA002</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1971209.shtml">美科 50mmF1.8</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1968512.shtml">美科 85 1.4E E卡口</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1968511.shtml">美科 85 1.4Z Z卡口</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1966984.shtml">七工匠14mm T2.9 Cine 佳能RF</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1966983.shtml">七工匠14mm T2.9 Cine 尼康Z</a>
+                    </li>
+                    <li>
+                        <a href="https://detail.zol.com.cn/lens/index1966982.shtml">七工匠14mm T2.9 Cine 索尼FE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section__head">
+                <h3>热门镜头排行榜</h3>
+                <div class="source">数据来源：ZDC 互联网消费调研中心</div>
+            </div>
+
+            <div class="rank-list">
+                <div class="rank-list__head">
+                    <div class="rank-list__cell cell-1">排名</div>
+                    <div class="rank-list__cell cell-2">图片</div>
+                    <div class="rank-list__cell cell-3">型号</div>
+                    <div class="rank-list__cell cell-4">价格</div>
+                    <div class="rank-list__cell cell-5">热度</div>
+                    <div class="rank-list__cell cell-6">评分</div>
+                </div>
+
+                <!-- 测试组 -->
+                {% for len in lens %}
+                <div class="rank-list__item clearfix">
+                    <div class="rank-list__cell cell-1">
+                        <div class="rank__number 排名">{{len.ranking}}</div>
+                    </div>
+
+                    <div class="rank-list__cell cell-2">
+                        <div class="rank__pic">
+                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">
+                                <img width="60" height="45" src="{{len.links}}" alt="图片未加载">
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="rank-list__cell cell-3">
+                        <div class="rank__name">
+                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">{{len.lensname}}</a>
+                        </div>
+                        <p class="_j_pro_info_count">
+                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">综合介绍</a>
+                            |<a href="">参数</a>
+                            |<a href="">图片</a>
+                            |<a href="">点评</a>
+                            |<a href="">评测</a>
+                        </p>
+                    </div>
+                    <div class="rank-list__cell cell-4">
+                        <div class="rank__price">{{len.price}}</div>
+                    </div>
+
+                    <div class="rank-list__cell cell-5">
+                        <div class="redu"><span style="width:{{51+loop.revindex0}}%"></span></div>
+                    </div>
+
+                    <div class="rank-list__cell cell-6">
+                        <div class="score clearfix">
+                            <div class="star">
+                                <em style="width:89%"></em>
+                            </div>
+                            <span>8.9分</span>
+                        </div>
+                    </div>
+
+                </div>
+                {% endfor %}
+                <!-- 测试组end -->
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

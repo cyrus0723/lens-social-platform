@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}个人主页{% endblock %}
+{% block head %}
+
+{% endblock %}
+
+    {% block article %}
+    <div class="main">
+        <div class="userdata">
+            <h1 class="show">个人资料</h1>
+            <h1 class="hide">修改资料</h1>
+            <ul>
+                <li class="头像"> 
+                    <img src="../static/image/therion.png" style="width: 160px;">
+                    <input type="file" class="头像">
+                </li>
+                <br><br><br> 
+                <li><span>UID:</span>{{users.UID}}</li>
+                <li><span>邮箱:</span>{{users.email}}</li>
+
+                <li class="show">
+                    <span>用户名:</span>
+                    {{users.username}}
+                </li>
+                <li class="show">
+                    <span>简介:</span>
+                    {{users.jianjie}}
+                </li>
+                <li class="show">
+                    <button>编辑资料</button>
+                </li>
+                <form action="/users/update_profile" method="post" class="hide">
+                    <li>
+                        <span>用户名:</span>
+                        <input type="text" name="new_username" class="hide">
+                    </li>
+                    <li>
+                        <span>简介:</span>
+                        <textarea name="jianjie" cols="50" rows="5" class="hide"></textarea>
+                    </li>
+                    <li>
+                        <input type="submit" value="确认修改" class="hide">
+                    </li>
+                </form>
+            </ul>
+
+            <h1>账户</h1>
+            <ul>
+                <li><a href="/users/reset">修改密码</a></li>
+                <li><a href="/users/logout">退出登录</a></li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取相关元素
+            var editButton = document.querySelector('.show button');
+            var submitButton = document.querySelector('.hide input[type="submit"]');
+            var showElements = document.querySelectorAll('.show');
+            var hideElements = document.querySelectorAll('.hide');
+            // 切换显示状态的函数
+            function toggleVisibility() {
+                showElements.forEach(function (element) {
+                    element.classList.toggle('show');
+                    element.classList.toggle('hide');
+                });
+                hideElements.forEach(function (element) {
+                    element.classList.toggle('show');
+                    element.classList.toggle('hide');
+                });
+            }
+            // 为编辑资料按钮添加点击事件
+            editButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                toggleVisibility();
+            });
+            // 为确认修改按钮添加点击事件
+            submitButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                // 这里可以执行表单验证逻辑
+                // 假设验证通过，继续执行
+                toggleVisibility(); // 切换显示状态
+                // 提交表单（示例代码，根据实际情况调整）
+                this.form.submit();
+            });
+        });
+    </script>
+    {% endblock %}

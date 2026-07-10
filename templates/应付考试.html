@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            list-style-type: none;
+        }
+
+        .login,
+        .footer {
+            float: right;
+        }
+
+        .导航 {
+            color: aliceblue;
+            background-color: grey;
+        }
+
+        .导航 * {
+            margin: 3px 5px;
+        }
+
+        .文章,
+        .侧边栏,
+        .导航 *  {
+            display: inline-block;
+        }
+
+        .文章 {
+            width: 80%;
+            text-align: center;
+        }
+
+        .侧边栏 {
+            width: 19%;
+            vertical-align: top;/*顶端对齐inlineblock*/
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="头部">
+            <img src="" alt="logo">
+            <span><a href="" class="login">登录</a></span>
+        </div>
+        <div class="导航">
+            <ul>
+                <li><a href="">参数</a></li>
+                <li><a href="">评测</a></li>
+                <li><a href="">论坛</a></li>
+                <li><a href="">商城</a></li>
+            </ul>
+        </div>
+        <div class="main">
+            <div class="文章">
+                <h2>标题</h2>
+                <p>段落</p>
+            </div>
+            <ul class="侧边栏">
+                    <li>1:佳能750D</li>
+            </ul>
+        </div>
+        <div class="footer">
+            页脚
+        </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}我的帖子{% endblock %}
+{% block head %}
+<style>
+    .article {
+        padding-top: 60px;
+        padding-left: 25px;
+    }
+</style>
+{% endblock %}
+
+    {% block article %}
+    {% for review in reviews %}
+    <div>
+        <h2>{{review.lensname}}</h2>
+        <p>{{review.body}}</p>
+        <span>{{review.timestamp}}</span>
+    </div>
+    {% endfor %}
+    {% endblock %}

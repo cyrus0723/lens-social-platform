@@ -1,0 +1,602 @@
+/* 全局部署 */
+* {
+    /* border:1px solid black; */
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    font-family: '微软雅黑';
+}
+
+ul li {
+    list-style: none;
+}
+
+input {
+    outline: 0;
+}
+
+body {
+    /* 背景图像地址 */
+    background-color: white;
+    /* margin: 0 auto; */
+    /* max-width: 1200px; */
+}
+
+a {
+    font-weight: 400;
+    /* 字体粗细 */
+    text-decoration: none;
+    /* 没有下划线之类的文字修饰 */
+}
+
+.clearfix {
+    *zoom: 1;
+}
+
+.clearfix:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+    font-size: 0;
+}
+
+
+.main,
+.header {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* header */
+.top {
+    position: relative;
+    z-index: 1000;
+    height: 34px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e6e6e6;
+    background: #fafafa;
+    color: #333;
+    font: normal 12px/34px 'Microsoft YaHei', arial;
+}
+
+.top * {
+    /* 对top中的所有元素内间距为0 */
+    padding: 0 4px;
+}
+
+.top>a {
+    font: normal 12px/34px 'Microsoft YaHei', arial;
+    color: rgb(111, 111, 111);
+    width: 40px;
+    height: 32px;
+    font-weight: 400;
+}
+
+.logo {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    padding-top: 18px;
+    max-width: 1200px;
+    width: 1200px;
+}
+
+.logo>img {
+    margin-right: 10px;
+}
+
+.logo>span {
+    padding: 10px;
+    border-left: 1px solid rgb(111, 111, 111, 0.5);
+}
+
+.search {
+    margin-left: auto;
+    position: relative;
+    z-index: 99;
+    zoom: 1;
+    padding: 0 80px 0 0;
+    width: 350px;
+    height: 36px;
+}
+
+#keyword {
+    position: relative;
+    padding: 5px 10px;
+    height: 22px;
+    overflow: hidden;
+    zoom: 1;
+    border: 2px solid #198ef6;
+    float: left;
+    width: 328px;
+    height: 22px;
+    font: 14px/22px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    background: #fff;
+    color: #ccc;
+    outline: none;
+    overflow: hidden;
+}
+
+#search {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 36px;
+    font-size: 16px/36px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    text-align: center;
+    color: #fff;
+    outline: none;
+    border: 0 none;
+    background: #198ef6;
+    cursor: pointer;
+}
+
+.index {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 3px 0;
+    font-size: 12px;
+    color: rgb(111, 111, 111);
+}
+
+.index>a {
+    font-size: 12px;
+    color: rgb(111, 111, 111);
+    text-decoration: none;
+}
+
+/* 侧边栏 */
+.sidebar {
+
+    float: left;
+    width: 280px;
+}
+
+.sidebar__module {
+    margin: 0 0 20px;
+}
+
+.sidebar__head {
+    margin-top: 22px;
+    height: 38px;
+    overflow: hidden;
+    border-bottom: 1px solid #ededed;
+}
+
+.sidebar__head h3{
+    float: left;
+    font-size: 16px;
+    padding: 6px 0px;
+    font: 700 16px/38px;
+}
+
+.sidebar__head a{
+    float: right;
+    font-size: 12px;
+    padding: 10px 0px;
+    font: 700 16px/38px;
+}
+
+.side-rank .number-n1 .crown-icon,
+.drawer-tab__head .arrow {
+    background: url(https://icon.zol-img.com.cn/product/top/icon.png) no-repeat;
+}
+
+.drawer-tab {
+    padding: 0 0 5px;
+}
+
+.drawer-tab__head {
+    position: relative;
+    zoom: 1;
+    padding: 0 0 0 15px;
+    height: 34px;
+    overflow: hidden;
+    font: 16px/34px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.drawer-tab__head .arrow {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 9px;
+    height: 5px;
+}
+
+.drawer-tab__item {
+    padding: 8px 0 5px;
+}
+
+.drawer-tab__item h1 {
+    display: inline;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.drawer-tab__item li {
+    margin: 2px 0 0;
+    height: 34px;
+    overflow: hidden;
+    font: 14px/34px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    cursor: pointer;
+}
+
+.drawer-tab__item li a,
+.drawer-tab__item li span {
+    display: block;
+    padding: 0 0 0 15px;
+}
+
+.drawer-tab__item li a:hover {
+    background: #ebf6ff;
+}
+
+.drawer-tab__item .active span {
+    background: #198ef6;
+    color: #fff;
+}
+
+.drawer-tab__fold .drawer-tab__item {
+    display: none;
+}
+
+.drawer-tab__fold .drawer-tab__head .arrow {
+    background-position: -47px -26px;
+}
+
+.drawer-tab__unfold .drawer-tab__item {
+    display: block;
+}
+
+.drawer-tab__unfold .drawer-tab__head .arrow {
+    background-position: -47px -32px;
+}
+
+.side-pro-list {
+    padding: 5px 0 0;
+}
+
+.side-pro-list li {
+    height: 36px;
+    line-height: 36px;
+    font-size: 14px;
+    word-break: break-all;
+    overflow: hidden;
+}
+
+.side-pro-list a {
+    color: #333;
+}
+
+.side-pro-list a:hover {
+    color: #198ef6;
+}
+
+.side-about {
+    position: relative;
+    margin-top: 20px;
+    padding: 20px 15px;
+    border: 1px solid #ededed;
+    background: #fff;
+}
+
+.about-logo {
+    display: block;
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    margin: 0 auto 15px;
+}
+
+.about-list li {
+    position: relative;
+    padding: 0 0 0 70px;
+    font-size: 14px;
+    line-height: 30px;
+}
+
+.about-list-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70px;
+    text-align: left;
+    color: #999;
+}
+
+/* 排行表格 */
+.section {
+    margin-top: 20px;
+    margin-bottom: 44px;
+    display: block;
+    float: right;
+    width: 880px;
+}
+
+.star,
+.star em,
+.pk-btn .icon-compare,
+.crown-icon,
+.product-classify__more .arrow,
+.section__head .brand-share {
+    background: url(https://icon.zol-img.com.cn/product/top/icon.png) no-repeat;
+}
+
+.section__head {
+    height: 38px;
+    overflow: hidden;
+}
+
+.section__head h3,
+.section__head h1 {
+    float: left;
+    font: 700 16px/38px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+}
+
+.section__head .source {
+    float: right;
+    padding: 0;
+}
+
+.section__head .more {
+    float: right;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.section__head .more .arrow {
+    margin: 0 0 0 4px;
+    font-family: 'simsun', '\u5B8B\u4F53';
+}
+
+.section__head .brand-share {
+    display: inline-block;
+    padding: 0 0 0 26px;
+    font-size: 14px;
+    line-height: 38px;
+    background-position: -48px -38px;
+}
+
+.source {
+    height: 38px;
+    font: 14px/38px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    color: #999;
+}
+
+.hot-rank__list-first {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+}
+
+.crown-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    font: 0/0 arial;
+    overflow: hidden;
+    background-position: 0 -26px;
+    position: absolute;
+    top: 12px;
+    left: 15px;
+}
+
+.rank-list__head {
+    position: relative;
+    z-index: 1;
+    height: 42px;
+    font: 12px/42px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    color: #666;
+    background: #fafafa;
+    text-align: center;
+}
+
+.rank-list__cell {
+    float: left;
+    padding: 0 10px;
+    height: 42px;
+}
+
+.rank-list .cell-1 {
+    width: 50px;
+    padding: 0;
+    height: 42px;
+}
+
+.rank-list .cell-2 {
+    width: 60px;
+    padding: 0;
+    height: 42px;
+}
+
+.rank-list .cell-3 {
+    width: 328px;
+    height: 42px;
+}
+
+.rank-list .cell-4 {
+    width: 126px;
+    height: 42px;
+}
+
+.rank-list .cell-5 {
+    width: 69px;
+    height: 42px;
+}
+
+.rank-list .cell-6 {
+    width: 164px;
+    height: 42px;
+}
+
+.rank-list .cell-7 {
+    width: 83px;
+    height: 42px;
+}
+
+.rank-list__item {
+    margin: -1px 0 0;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+}
+
+.rank-list .rank__number {
+    position: relative;
+    zoom: 1;
+    width: 50px;
+    height: 45px;
+    font: 20px/45px arial;
+    text-align: center;
+    color: #198ef6;
+}
+
+.rank-list .number-n1 {
+    font: 0/0 arial;
+}
+
+.rank__pic {
+    width: 60px;
+    height: 45px;
+}
+
+.rank__pic img {
+    vertical-align: middle;
+}
+
+.rank__name {
+    height: 22px;
+    font: 14px/22px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.rank-list p {
+    margin: 1px 0 0 -10px;
+    font: 12px/22px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    color: #ccc;
+}
+
+.rank-list p a {
+    margin: 0 10px;
+    color: #999;
+}
+
+.rank-list p a:hover {
+    color: #198ef6;
+}
+
+.rank__price {
+    text-align: center;
+    font: 14px/22px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    color: #ff4c4c;
+}
+
+.rank-list .redu {
+    margin: 8px auto 0;
+}
+
+.score {
+    padding: 0 0 0 30px;
+}
+
+.star {
+    float: left;
+    margin: 3px 0 0;
+    width: 68px;
+    height: 12px;
+    background-position: 0 -13px;
+}
+
+.star em {
+    float: left;
+    display: block;
+    width: 68px;
+    height: 12px;
+    background-position: 0 0;
+}
+
+.score span {
+    padding: 0 0 0 10px;
+    font: 12px/18px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    color: #ff4c4c;
+}
+
+.boil-rank__list .redu {
+    position: absolute;
+    top: 23px;
+    right: 0;
+}
+
+.redu {
+    width: 48px;
+    height: 4px;
+    border: 1px solid #198ef6;
+}
+
+.redu span {
+    float: left;
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: #198ef6;
+    font: 0/0 arial;
+}
+
+.rank-list .redu {
+    margin: 8px auto 0;
+}
+
+.hot-rank__list .redu {
+    position: absolute;
+    top: 18px;
+    right: 0;
+}
+
+.hot-rank__list-first .redu {
+    top: 23px;
+}
+
+.hot-brand-rank .hot-rank__list-first .redu {
+    top: 33px;
+}
+
+.brand-rank__list .redu {
+    margin: 19px auto 0;
+}
+
+#pie {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    border: 1px solid rgb(217, 217, 217,0.8);
+    border-radius: 25px;
+    padding-top: 0px;
+    margin-top: 20px;
+}
+
+#bar {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    border: 1px solid rgb(217, 217, 217,0.8);
+    border-radius: 25px;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+#boxplot {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    border: 1px solid rgb(217, 217, 217,0.8);
+    border-radius: 25px;
+    padding-top: 20px;
+    margin-top: 20px;
+}

@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>图表页</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.1/css/bootstrap-grid.min.css">
+    <script src="../static/js/echarts.min.js"></script>
+    <script src="../static/js/echarts-wordcloud.js"></script>
+    <!-- VENDOR CSS -->
+    <link rel="stylesheet" href="../static/assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/assets/vendor/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/assets/vendor/linearicons/style.css">
+    <link rel="stylesheet" href="../static/assets/vendor/chartist/css/chartist-custom.css">
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="../static/assets/css/main.css">
+    <!-- GOOGLE FONTS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700">
+    <style>
+        .card {
+            width: 100%;
+            height: 420px;
+            border: 1px solid rgb(128, 128, 128, 0.5);
+            border-radius: 3%;
+            margin-bottom: 25px;
+        }
+
+        #pie2,
+        #myWordChart {
+            min-height: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- WRAPPER -->
+    <div id="wrapper">
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-default navbar-fixed-top">
+            <div class="brand">
+                <a href=""><img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="Logo未加载"
+                        class="img-responsive logo" style="height: 22px;"></a>
+            </div>
+            <div class="container-fluid">
+                <div class="navbar-btn">
+                    <button type="button" class="btn-toggle-fullwidth" id="按钮"><i
+                            class="lnr lnr-arrow-left-circle"></i></button>
+                </div>
+            </div>
+        </nav>
+        <!-- END NAVBAR -->
+        <!-- LEFT SIDEBAR -->
+        <div id="sidebar-nav" class="sidebar">
+            <div class="sidebar-scroll">
+                <nav>
+                    <ul class="nav">
+                        <li><a href="/" class=""><i class="lnr lnr-home"></i> <span>返回</span></a></li>
+                        <li><a href="" class="active"><i class="lnr lnr-chart-bars"></i> <span>图表</span></a></li>
+                        <li><a href="/lens/table" class=""><i class="lnr lnr-dice"></i> <span>表格</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <!-- END LEFT SIDEBAR -->
+        <div class="main">
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <div class="container-fluid">
+                    <!-- OVERVIEW -->
+                    <div class="panel panel-headline">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">热门镜头TOP50详细数据图表</h3>
+                            <p class="panel-subtitle">数据来源于中关村在线</p>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="metric">
+                                        <span class="icon"><i class="fa fa-bar-chart"></i></span>
+                                        <p>
+                                            <span class="number">748</span>
+                                            <span class="title">平均重量/克</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="metric">
+                                        <span class="icon"><i class="fa fa-shopping-bag"></i></span>
+                                        <p>
+                                            <span class="number">8319</span>
+                                            <span class="title">平均价格/元</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="metric">
+                                        <span class="icon"><i class="fa fa-eye"></i></span>
+                                        <p>
+                                            <span class="number">274,678</span>
+                                            <span class="title">浏览量</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="metric">
+                                        <span class="icon"><i class="fa fa-bar-chart"></i></span>
+                                        <p>
+                                            <span class="number">78%</span>
+                                            <span class="title">御三家</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 第一行图表 -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card" id="pie"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myPieChart = echarts.init(document.getElementById('pie'));
+                                        // 指定图表的配置项和数据
+                                        var option = {
+                                            title: {
+                                                text: '镜头卡口类型统计',
+                                                subtext: '数据来源于热门镜头TOP50',
+                                                left: 'center',
+                                                top: 'top'
+                                            },
+                                            tooltip: {
+                                                trigger: 'item'
+                                            },
+                                            legend: {
+                                                left: 'center',
+                                                top: 'bottom'
+                                            },
+                                            itemStyle: {
+                                                borderRadius: 2,
+                                                borderColor: '#fff',
+                                                borderWidth: 5
+                                            },
+                                            series: [
+                                                {
+                                                    name: '镜头卡口',
+                                                    type: 'pie',
+                                                    radius: ['15%', '35%'],
+                                                    data: [
+                                                        { name: '索尼E卡口', value: 15 },
+                                                        { name: '佳能RF卡口', value: 11 },
+                                                        { name: '尼康Z卡口', value: 6 },
+                                                        { name: '佳能EF卡口', value: 6 },
+                                                        { name: '索尼FE卡口', value: 5 },
+                                                        { name: '其他卡口', value: 7 }
+                                                    ],
+                                                    emphasis: {
+                                                        itemStyle: {
+                                                            shadowBlur: 10,
+                                                            shadowOffsetX: 0,
+                                                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myPieChart.setOption(option);
+
+                                        window.addEventListener('resize', () => { myPieChart.resize(); })
+                                    </script>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card" id="bar"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myChart = echarts.init(document.getElementById('bar'));
+
+                                        // 指定图表的配置项和数据
+                                        var option = {
+                                            title: {
+                                                text: '镜头焦段统计',
+                                                subtext: '数据来源于热门镜头TOP50',
+                                                left: 'center',
+                                                top: 'top',
+                                            },
+                                            tooltip: {
+                                            },
+                                            xAxis: {
+                                                data: ['超广角', '广角', '标准', '中长焦', '长焦', '超长焦']
+                                            },
+                                            yAxis: {
+                                                type: 'value'
+                                            },
+                                            series: [
+                                                {
+                                                    data: [
+                                                        2,
+                                                        5,
+                                                        {
+                                                            value: 25,
+                                                            itemStyle: {
+                                                                color: '#a90000'
+                                                            }
+                                                        },
+                                                        11,
+                                                        3,
+                                                        4
+                                                    ],
+                                                    type: 'bar'
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myChart.setOption(option);
+
+                                        window.addEventListener('resize', () => { myChart.resize(); })
+                                    </script>
+
+                                </div>
+                            </div>
+                            <!-- 第二行图表 -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card" id="boxplot"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myChart = echarts.init(document.getElementById('boxplot'));
+
+                                        // 指定图表的配置项和数据
+                                        var option = {
+                                            title: {
+                                                text: '价格统计',
+                                                subtext: '数据来源于热门镜头TOP50',
+                                                left: 'center',
+                                                top: 'top',
+                                            },
+                                            dataset: [
+                                                {
+                                                    // prettier-ignore
+                                                    source: [
+                                                        [1299, 5490, 16999, 26999, 899, 2500, 15888, 3299, 14999, 14499, 7999, 5220, 7990, 6999, 13999, 7490, 8499, 3298, 12499, 14299, 6899, 7999, 11300, 12799, 6580, 4099, 11880, 8699, 7880, 799, 5799, 5499, 5149, 4399, 6480, 3599, 4499, 2999, 2599, 8899, 8899, 13300, 2850, 17779, 8990, 1599, 2499, 15599, 5399, 18999]
+                                                    ]
+                                                },
+                                                {
+                                                    transform: {
+                                                        type: 'boxplot',
+                                                        config: { itemNameFormatter: '价格' }
+                                                    }
+                                                },
+                                                {
+                                                    fromDatasetIndex: 1,
+                                                    fromTransformResult: 1
+                                                }
+                                            ],
+                                            tooltip: {
+                                                trigger: 'item',
+                                                axisPointer: {
+                                                    type: 'shadow'
+                                                }
+                                            },
+                                            grid: {
+                                                left: '20%',
+                                                right: '10%',
+                                                bottom: '10%'
+                                            },
+                                            xAxis: {
+                                                type: 'category',
+                                                boundaryGap: true,
+                                                nameGap: 30,
+                                                splitArea: {
+                                                    show: false
+                                                },
+                                                splitLine: {
+                                                    show: false
+                                                }
+                                            },
+                                            yAxis: {
+                                                type: 'value',
+                                                name: '人民币/元',
+                                                splitArea: {
+                                                    show: true
+                                                }
+                                            },
+                                            series: [
+                                                {
+                                                    name: 'boxplot',
+                                                    type: 'boxplot',
+                                                    datasetIndex: 1
+                                                },
+                                                {
+                                                    name: 'outlier',
+                                                    type: 'scatter',
+                                                    datasetIndex: 2
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myChart.setOption(option);
+                                        window.addEventListener('resize', () => { myChart.resize(); })
+                                    </script>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card" id="line"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myChart = echarts.init(document.getElementById('line'));
+
+                                        // 指定图表的配置项和数据
+                                        const colors = ['#5470C6', '#EE6666'];
+                                        var option = {
+                                            title: {
+                                                text: '滤镜尺寸与最大光圈统计',
+                                                subtext: '数据来源于热门镜头TOP50',
+                                                left: 'center',
+                                                top: 'top',
+                                            },
+                                            color: colors,
+                                            tooltip: {
+                                                trigger: 'none',
+                                                axisPointer: {
+                                                    type: 'cross'
+                                                }
+                                            },
+                                            legend: {
+                                                top: 'bottom'
+                                            },
+                                            grid: {
+                                                top: 70,
+                                                bottom: 50
+                                            },
+                                            xAxis: [
+                                                {
+                                                    type: 'category',
+                                                    axisTick: {
+                                                        alignWithLabel: true
+                                                    },
+                                                    axisLine: {
+                                                        onZero: false,
+                                                        lineStyle: {
+                                                            color: colors[1]
+                                                        }
+                                                    },
+                                                    axisPointer: {
+                                                        label: {
+                                                            formatter: function (params) {
+                                                                return (
+                                                                    'Precipitation  ' +
+                                                                    params.value +
+                                                                    (params.seriesData.length ? '：' + params.seriesData[0].data : '')
+                                                                );
+                                                            }
+                                                        }
+                                                    },
+                                                    // prettier-ignore
+                                                    data: ['F1.2', 'F1.4', 'F1.8', 'F2', 'F2.5', 'F2.8', 'F3.5', 'F4.0', 'F4.5', 'F5.6', 'F8']
+                                                },
+                                                {
+                                                    type: 'category',
+                                                    axisTick: {
+                                                        alignWithLabel: true
+                                                    },
+                                                    axisLine: {
+                                                        onZero: false,
+                                                        lineStyle: {
+                                                            color: colors[0]
+                                                        }
+                                                    },
+                                                    axisPointer: {
+                                                        label: {
+                                                            formatter: function (params) {
+                                                                return (
+                                                                    'Precipitation  ' +
+                                                                    params.value +
+                                                                    (params.seriesData.length ? '：' + params.seriesData[0].data : '')
+                                                                );
+                                                            }
+                                                        }
+                                                    },
+                                                    // prettier-ignore
+                                                    data: ['40.5', '43', '49', '52', '55', '58', '62', '67', '72', '77', '82']
+                                                }
+                                            ],
+                                            yAxis: [
+                                                {
+                                                    type: 'value'
+                                                }
+                                            ],
+                                            series: [
+                                                {
+                                                    name: '滤镜尺寸',
+                                                    type: 'line',
+                                                    xAxisIndex: 1,
+                                                    smooth: true,
+                                                    emphasis: {
+                                                        focus: 'series'
+                                                    },
+                                                    data: [1, 2, 4, 2, 1, 1, 2, 11, 4, 14, 8]
+                                                },
+                                                {
+                                                    name: '最大光圈',
+                                                    type: 'line',
+                                                    smooth: true,
+                                                    emphasis: {
+                                                        focus: 'series'
+                                                    },
+                                                    data: [1, 4, 4, 1, 1, 19, 2, 11, 4, 1, 1]
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myChart.setOption(option);
+
+                                        window.addEventListener('resize', () => { myChart.resize(); })
+                                    </script>
+                                </div>
+                            </div>
+                            <!-- 第三行图表 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card" id="pie2" style="height: 600px;"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myChart = echarts.init(document.getElementById('pie2'));
+
+                                        // 指定图表的配置项和数据
+                                        var option = {
+                                            title: {
+                                                text: '镜头画幅与分类占比',
+                                                left: 'center'
+                                            },
+                                            tooltip: {
+                                                trigger: 'item',
+                                                formatter: '{a} <br/>{b}: {c} ({d}%)'
+                                            },
+                                            legend: {
+                                                data: [
+                                                ]
+                                            },
+
+                                            series: [
+                                                {
+                                                    name: '镜头画幅与分类占比',
+                                                    type: 'pie',
+                                                    selectedMode: 'single',
+                                                    label: {
+                                                        position: 'inner',
+                                                        fontSize: 12
+                                                    },
+                                                    radius: [0, '20%'],
+                                                    labelLine: {
+                                                        show: false
+                                                    },
+                                                    data: [
+                                                        { value: 37, name: '微单镜头' },
+                                                        { value: 13, name: '单反镜头', selected: true }
+
+                                                    ]
+                                                },
+                                                {
+                                                    name: '镜头画幅与分类占比',
+                                                    type: 'pie',
+                                                    radius: ['30%', '45%'],
+                                                    label: {
+                                                        fontSize: 12
+                                                    },
+                                                    labelLine: {
+                                                        length: 0
+                                                    },
+                                                    data: [
+                                                        { value: 42, name: '全画幅镜头' },
+                                                        { value: 8, name: '半画幅镜头' },
+                                                    ]
+                                                },
+                                                {
+                                                    name: '镜头画幅与分类占比',
+                                                    type: 'pie',
+                                                    radius: ['55%', '70%'],
+                                                    labelLine: {
+                                                        length: 30
+                                                    },
+                                                    label: {
+                                                        formatter: '{a|{a}}{abg|}\n{hr|}\n  {b|{b}：}{c}  {per|{d}%}  ',
+                                                        backgroundColor: '#F6F8FC',
+                                                        borderColor: '#8C8D8E',
+                                                        borderWidth: 1,
+                                                        borderRadius: 4,
+                                                        rich: {
+                                                            a: {
+                                                                color: '#6E7079',
+                                                                lineHeight: 22,
+                                                                align: 'center'
+                                                            },
+                                                            hr: {
+                                                                borderColor: '#8C8D8E',
+                                                                width: '100%',
+                                                                borderWidth: 1,
+                                                                height: 0
+                                                            },
+                                                            b: {
+                                                                color: '#4C5058',
+                                                                fontSize: 14,
+                                                                fontWeight: 'bold',
+                                                                lineHeight: 33
+                                                            },
+                                                            per: {
+                                                                color: '#fff',
+                                                                backgroundColor: '#4C5058',
+                                                                padding: [3, 4],
+                                                                borderRadius: 4
+                                                            }
+                                                        }
+                                                    },
+                                                    data: [
+                                                        { value: 30, name: '全画幅微单镜头' },
+                                                        { value: 7, name: '半画幅微单镜头' },
+                                                        { value: 12, name: '全画幅单反镜头' },
+                                                        { value: 1, name: '半画幅单反镜头' },
+                                                    ]
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myChart.setOption(option);
+
+                                        window.addEventListener('resize', () => { myChart.resize(); })
+                                    </script>
+                                </div>
+                            </div>
+                            <!-- 第四行图表 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card" id="myWordChart" style="height: 600px;"></div>
+                                    <script type="text/javascript">
+                                        // 基于准备好的dom，初始化echarts实例
+                                        var myChart = echarts.init(document.getElementById('myWordChart'));
+
+                                        // 指定图表的配置项和数据
+                                        var option = {
+                                            title: {
+                                                text: '镜头热门关键词统计',
+                                                subtext: '数据来源于热门镜头TOP50',
+                                                left: 'center',
+                                                top: 'top'
+                                            },
+                                            tooltip: {},
+                                            series: [
+                                                {
+                                                    name: '镜头数',
+                                                    type: 'wordCloud',
+                                                    width: '100%',
+                                                    height: '100%',
+                                                    sizeRange: [30, 120],
+                                                    rotationRange: [0, 0],
+                                                    layoutAnimation: true,
+                                                    // Global text style
+                                                    textStyle: {
+                                                        fontFamily: 'sans-serif',
+                                                        fontWeight: 'bold',
+                                                        // Color can be a callback function or a color string
+                                                        color: function () {
+                                                            // Random color
+                                                            return 'rgb(' + [
+                                                                Math.round(Math.random() * 160),
+                                                                Math.round(Math.random() * 160),
+                                                                Math.round(Math.random() * 160)
+                                                            ].join(',') + ')';
+                                                        }
+                                                    },
+                                                    emphasis: {
+                                                        focus: 'self',
+
+                                                        textStyle: {
+                                                            textShadowBlur: 10,
+                                                            textShadowColor: '#333'
+                                                        }
+                                                    },
+                                                    data: [
+                                                        { 'name': '全画幅', 'value': 42 },
+                                                        { 'name': '微单镜头', 'value': 37 },
+                                                        { 'name': '万元以下', 'value': 29 },
+                                                        { 'name': 'E卡口', 'value': 25 },
+                                                        { 'name': '标准变焦', 'value': 19 },
+                                                        { 'name': '大三元', 'value': 18 },
+                                                        { 'name': '佳能', 'value': 17 },
+                                                        { 'name': '单反镜头', 'value': 13 },
+                                                        { 'name': '索尼', 'value': 13 },
+                                                        { 'name': 'RF卡口', 'value': 11},
+                                                        { 'name': '中长焦', 'value': 11 },
+                                                        { 'name': '尼康', 'value': 9 },
+                                                        { 'name': '大变焦', 'value': 9 },
+                                                        { 'name': '大光定', 'value': 9 },
+                                                        { 'name': 'APS-C', 'value': 8 },
+                                                        { 'name': '腾龙', 'value': 6 },
+                                                        { 'name': '广角', 'value': 5 },
+                                                        { 'name': '适马', 'value': 4 },
+                                                        { 'name': '超长焦', 'value': 4 },
+                                                        { 'name': '长焦', 'value': 3 },
+                                                        { 'name': 'F2.5', 'value': 1 },
+                                                        { 'name': '小三元', 'value': 1 },
+                                                        { 'name': '富士', 'value': 1 },
+                                                        { 'name': '微距', 'value': 1 },
+                                                        { 'name': '超广角', 'value': 1 }
+                                                    ]
+                                                }
+                                            ]
+                                        };
+                                        // 使用刚指定的配置项和数据显示图表。
+                                        myChart.setOption(option);
+
+                                        window.addEventListener('resize', () => { myChart.resize(); })
+                                    </script>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END OVERVIEW -->
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <!-- END WRAPPER -->
+        <script src="../static/assets/vendor/jquery/jquery.min.js"></script>
+        <script src="../static/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+        <script src="../static/assets/scripts/klorofil-common.js"></script>
+</body>
+
+</html>

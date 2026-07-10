@@ -1,0 +1,282 @@
+<!-- 你好我是屎山制造者 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中关村仿站</title>
+
+    <link rel="stylesheet" href="../static/css/project.css">
+    <link rel="icon" type="../static/image/ico" href="../static/image/therion.png">
+    <script src="../static/js/lens.js"></script>
+    <script src="../static/js/login.js"></script>
+
+    <meta charset="utf-8" />
+    <!-- 引入刚刚下载的 ECharts 文件 -->
+    <script src="../static/js/echarts.min.js"></script>
+</head>
+
+
+<body>
+    <div class="header">
+        <div id="导航栏" class="top">
+            <a href="/" target="">排行页</a>
+            <a href="" target="">详情页</a>
+            <a href="/lens/chart" target="">图表页</a>
+            <a href="/lens/table" target="">表格页</a>
+            {% if not session.get('user_id') %}
+            <a href="/auth/login" target="_self" style="color:#198ef6;float: right;font-size: 14px;">登录</a>
+            {% else %}
+            <a href="/users/{{session.get('user_id')}}" target="_self" style="color:#198ef6;float: right;font-size: 14px;">主页</a>
+            {% endif %}
+        </div>
+        <div class="logo">
+            <img src="../static/image/product-logo.png" alt="">
+            <span>镜头</span>
+            <div class="search">
+                <form class="" id="" action="#" method="get">
+                    <input id="keyword" name="keyword" type="text" value="请输入搜索关键词">
+                    <input id="search" type="button" hidefocus="true" value="搜索">
+                </form>
+            </div>
+        </div>
+        <div class="index">
+            <a href="">主页</a>
+            >
+            <a href="/">中关村热门镜头排行榜</a>
+            >
+            <a href="">镜头详情页</a>
+            >
+            <a class="型号" href="">{{lens.lensname}}</a>
+        </div>
+    
+        <h1 class="name">
+            <a href="/"><div class="pic"></div></a>
+            <span class="型号">{{lens.lensname}}</span>
+        </h1>
+    </div>
+    <div class="tabber">
+        <ul class="tabber">
+            <li class=""><span>综述介绍</span></li>
+            <li class=""><a href="" target="_self">参数</a></li>
+            <li class=""><a href="" target="_self">图片</a></li>
+            <li class=""><a href="" target="_self">视频</a></li>
+            <li class=""><a href="" target="_self">点评</a></li>
+            <li class=""><a href="" target="_self">报价</a></li>
+            <li class=""><a href="" target="_self">评测行情</a></li>
+            <li class=""><a href="" target="_blank">论坛</a></li>
+            <li class=""><a href="" target="_blank">问答</a></li>
+            <li class=""><a href="" target="_self">促销</a></li>        
+        </ul>
+    </div>
+    <div class="main">
+        <div class="introduction">
+            <div class="picture">
+                <img class="图片链接" src="{{ lens.links }}" alt="">
+            </div>
+            <div class="box">
+                <div class="price">&nbsp&nbsp参考报价：<b>¥</b><span class="价格">{{lens.price}}</span></div>
+                <ul class="info">
+                    <h2>配置参数</h2>
+                    <li>
+                        <span class="icon1"></span>
+                        <p><span>镜头分类:</span><span class="镜头分类">{{lens.classes}}</span></p>
+                        <p><span>镜头重量:</span><span class="镜头重量">{{lens.weights}}</span></p>
+                    </li>
+                    <li>
+                        <span class="icon2"></span>
+                        <p><span>镜头画幅:</span><span class="镜头画幅">{{lens.frame}}</span></p>
+                        <p><span>镜头卡口:</span><span class="镜头卡口">{{lens.mount}}</span></p>
+                    </li>
+                    <br>
+                    <li>
+                        <span class="icon3"></span>
+                        <p><span>最近对焦距离:</span><span class="最近对焦距离">{{lens.CFD}}</span></p>
+                        <!-- 疑问:当点进索尼2470GM时,最近对焦距离为多行,怎么整 -->
+                        <p><span>焦距范围:</span><span class="焦距范围">{{lens.focus_range}}</span></p>
+                    </li>
+                    <li>
+                        <span class="icon4"></span>
+                        <p><span>最大光圈:</span><span class="最大光圈">{{lens.F_max}}</span></p>
+                        <p><span>滤镜尺寸:</span><span class="滤镜尺寸">{{lens.filter_size}}</span></p>
+                    </li>
+                </ul>
+
+                <div class="more"><a href="">查看更多参数>></a></div>
+            </div>
+            <div class="sidebar">
+                <div id="侧栏热门镜头排行" class="sidebar__module">
+                    <div class="sidebar__head">
+                        <a href="/">
+                            <h3>热门镜头排行</h3>
+                        </a>
+                    </div>
+                    <ul id="top50" class="side-pro-list">
+                    </ul>
+                </div>
+
+                <div class="side-module about-brand-section">
+                    <div class="side-header">
+                        <h3>关于佳能</h3>
+                    </div>
+                    <div class="side-about">
+                        <a class="about-logo" href="/manufacturer/index232.html">
+                            <img width="100" height="50" src="https://2a.zol-img.com.cn/manu_photo/232.jpg" alt="">
+                        </a>
+                        <ul class="about-list">
+                            <li><span class="about-list-label">联系电话：</span>400-6222-666</li>
+                            <li><span class="about-list-label">官方网站：</span><a rel="nofollow"
+                                    href="http://www.canon.com.cn">点此进入</a></li>
+                            <li><span class="about-list-label">联系地址：</span>北京东城区金宝街89号金宝大厦15层</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="section rel-links-section">
+                <div class="section-header">
+                    <h1>接下来要看</h1>
+                </div>
+                <div class="section-content">
+                    <ul class="next-view-list">
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>综述介绍</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>参数</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>图片</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>视频</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>点评</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>报价</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>评测行情</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>论坛</a></li>
+                        <li><span class="dot"></span><a target="_blank" href=""><span class="型号">{{lens.lensname}}</span>问答</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="point">
+            <h1>
+                大家评一评
+            </h1>
+            <br>
+            <ul>
+                <!-- 第一个评论,若未登录则显示登录解锁,若已登录则显示提交评论表单 -->
+                <li>
+                {% if not session.get('user_id') %}
+                    <div class="users">
+                        <img src="https://icon.zol-img.com.cn/group/default_zoler/zoler_50.jpg" alt="用户头像未加载">
+                        <p class="username">未登录</p>
+                    </div>
+                    <div class="pinglun">
+                        <em class="star">
+                            <span class="starbox">
+                                <div class="starimg" style="width:50%"></div>
+                            </span>
+                            请评分
+                        </em>
+                        <p><a href="/auth/login">登录解锁更多惊喜</a>
+                        </p>
+                        <span class="date"><time datetime=""></time></span>
+                    </div>
+                {% else %}
+                <div class="users">
+                    <img src="https://icon.zol-img.com.cn/group/default_zoler/zoler_50.jpg" alt="用户头像未加载">
+                    <p class="username">{{users.username}}</p>
+                </div>
+                <div class="pinglun">
+                    <form action="/lens/{{lens.ranking}}/upload" method="post">
+                    <!-- 这里等待实现打分功能 -->
+                    <em class="star">
+                        <span class="starbox">
+                            <div class="starimg" style="width:50%"></div>
+                        </span>
+                        请评分
+                    </em>
+                    <!-- 这里等待实现打分功能 -->
+                    <p><textarea name="body" cols="83" rows="4">快来评价一下这个镜头吧!</textarea>
+                    </p>
+                    <input type="submit" value="提交评论">
+                    </form> 
+                </div>
+                {% endif %}
+                </li>
+
+                <!-- 之后则是评论区展示 -->
+                {% for review in reviews %}
+                <li>
+                    <div class="users">
+                        <img src="https://icon.zol-img.com.cn/group/default_zoler/zoler_50.jpg" alt="用户头像未加载">
+                        <p class="username">{{review.user.username}}</p>
+                    </div>
+                    <div class="pinglun">
+                        <em class="star">
+                            <span class="starbox">
+                                <div class="starimg" style="width:81%"></div>
+                            </span>
+                            {{review.score}}分
+                        </em>
+                        <p>{{review.body}}</p>
+                        <span class="date">{{review.timestamp}}</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- 函数根据 URL 中的锚点来显示相应内容。 -->
+    <script>
+        // 函数根据 URL 中的锚点来显示相应内容。
+        function showContentFromHash() {
+            //定义变量排名,赋值为窗口网页地址
+            // var 排名 = window.location.hash.substr(1);
+            var 排名 = window.location.hash.substr(1);
+            //console输出排名变量
+            console.log(排名); // F12 打开 Console 标签页查看
+            console.log("上面是排名")
+            //定义len变量赋值为lens字典变量的第排名-1项
+            var len = lens[排名 - 1];
+            //console输出len变量
+            console.log(len);
+            console.log("上面是变量len")
+            //这里没定义直接创建了一个key变量,并且遍历了len变量为key分别赋值
+            for (let key in len) {
+                //变量elements(标签)赋值为ID为key的标签
+                elements = document.getElementsByClassName(key);
+                console.log(elements);
+                console.log("上面是变量elements")
+                //这里没定义直接创建了一个element变量,并且遍历了elements变量
+                for (let element of elements) {
+                    //将标签内容改为len字典中的关键词key所对应的值
+                    element.innerHTML = len[key];
+                    element.src = len[key];
+                }
+
+            }
+        }
+        // 监听 URL 中的锚点变化
+        window.addEventListener("hashchange", showContentFromHash);
+    </script>
+
+
+    <script>
+        //定义变量table赋值为
+        var top_ul = document.getElementById("top50");
+        //定义变量len赋值遍历lens
+        for (let len of lens) {
+            //对于每个len
+            li = document.createElement('li');
+            //赋值tr标签的内容为
+            li.innerHTML = `
+            <a href=  "/lens/${len["排名"]}">${len["排名"]} ${len["型号"]}</a>
+        `
+        // <a href=  "#${len["排名"]}">${len["排名"]}  ${len["型号"]}</a>这是原来的版本
+            //令变量table增加子代
+            top_ul.appendChild(li);
+        }
+    </script>
+    <!--  -->
+
+</body>
+
+</html>

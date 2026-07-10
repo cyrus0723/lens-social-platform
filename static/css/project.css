@@ -1,0 +1,623 @@
+* {
+    /* border:1px solid black; */
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    font-family: '微软雅黑';
+}
+
+ul li {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+input {
+    outline: 0;
+}
+
+body {
+    /* 背景图像地址 */
+    background-color: white;
+    /* margin: 0 auto; */
+    /* max-width: 1200px; */
+}
+
+.main,
+.header {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    font-weight: 400;
+    /* 字体粗细 */
+    text-decoration: none;
+    /* 没有下划线之类的文字修饰 */
+}
+
+.top {
+    position: relative;
+    z-index: 1000;
+    height: 34px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e6e6e6;
+    background: #fafafa;
+    color: #333;
+    font: normal 12px/34px 'Microsoft YaHei', arial;
+}
+
+.top * {
+    /* 对top中的所有元素内间距为0 */
+    padding: 0 4px;
+}
+
+.top > ul {
+    display: flex;
+}
+
+.top>ul>li>a {
+    font: normal 12px/34px 'Microsoft YaHei', arial;
+    color: rgb(111, 111, 111);
+    width: 40px;
+    height: 32px;
+    font-weight: 400;
+}
+
+.search {
+    margin-left: auto;
+    position: relative;
+    z-index: 99;
+    zoom: 1;
+    padding: 0 80px 0 0;
+    width: 350px;
+    height: 36px;
+}
+
+#keyword {
+    position: relative;
+    padding: 5px 10px;
+    height: 22px;
+    overflow: hidden;
+    zoom: 1;
+    border: 2px solid #198ef6;
+    float: left;
+    width: 328px;
+    height: 22px;
+    font: 14px/22px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    background: #fff;
+    color: #ccc;
+    outline: none;
+    overflow: hidden;
+}
+
+#search {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 36px;
+    font-size: 16px/36px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    text-align: center;
+    color: #fff;
+    outline: none;
+    border: 0 none;
+    background: #198ef6;
+    cursor: pointer;
+}
+
+
+/* .search {
+    display: block;
+}
+
+#keyword {
+    border: 3px solid #198ef6;
+    height: 28px;
+    width: 300px;
+    margin-left: 400px;
+    color: rgb(51, 51, 51, 0.5);
+}
+
+#search {
+    border: 2px solid #198ef6;
+    height: 32px;
+    width: 60px;
+    margin-left: -10px;
+    background-color: #198ef6;
+    color: white;
+} */
+
+.index {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 3px 0;
+    font-size: 12px;
+    color: rgb(111, 111, 111);
+}
+
+.index>a {
+    font-size: 12px;
+    color: rgb(111, 111, 111);
+    text-decoration: none;
+}
+
+.name {
+    margin: 0;
+    height: 60px;
+    display: flex;
+    align-items: end;
+    font-size: 34px;
+    font-family: '微软雅黑';
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.pic {
+    width: 88px;
+    height: 60px;
+    float: left;
+    margin-right: 15px;
+    background-image: url(../image/icons.png);
+}
+
+.tabber {
+    width: 100%;
+    height: 50px;
+    background-color: #198ef6;
+    font-size: 30px;
+    /*只需添加这两个样式就可以实现悬停*/
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+}
+
+.tabber>ul {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tabber span:hover,
+.tabber a:hover {
+    background-color: #007ae6;
+}
+
+.tabber li:hover {
+    background-color: #007ae6;
+    font: 18px/50px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+}
+
+.tabber li {
+    display: inline-flex;
+    font: 18px/50px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+}
+
+.tabber span {
+    display: inline-block;
+    height: 49px;
+    padding: 0 19px;
+    color: #fff;
+    background-color: #007ae6;
+}
+
+.tabber a {
+    display: inline-block;
+    height: 50px;
+    padding: 0 19px;
+    color: #fff;
+}
+
+.introduction {
+    padding-top: 2%;
+}
+
+.box {
+    float: left;
+    display: flex;
+    justify-content: center;
+    flex-direction: row-reverse;
+    flex-direction: column;
+}
+
+.picture {
+    /* 这里要设置最大高度和box保持一致 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    float: left;
+    max-width: 320px;
+    margin-right: 40px;
+}
+
+.picture>img {
+    border-right: 1px grey solid;
+    max-width: 320px;
+}
+
+.price {
+    padding-left: 12px;
+    height: 55px;
+    color: rgb(111, 111, 111);
+}
+
+.price>b {
+    color: red;
+}
+
+.price>span {
+    color: red;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+
+.info p {
+    color: rgb(11, 11, 11);
+    line-height: 23px;
+}
+
+.info p span:first-child{
+    height: 23px;
+    color: black;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.info p span:last-child{
+    height: 20px;
+    overflow:hidden; 
+    text-overflow:ellipsis;
+    /* white-space:nowrap;  */
+}
+
+.info>li {
+    font-size: 13px;
+    margin-left: 15px;
+    width: 260px;
+    height: 56px;
+    display: inline-block;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.icon1,
+.icon2,
+.icon3,
+.icon4 {
+    width: 46px;
+    height: 46px;
+    float: left;
+    margin-right: 8px;
+    background-image: url(../image/picon.png);
+}
+
+.icon2 {
+    background-position: right top;
+}
+
+.icon3 {
+    background-position: left bottom;
+}
+
+.icon4 {
+    background-position: right bottom;
+}
+
+.more {
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.more>a {
+    text-decoration: none;
+    color: rgb(93, 175, 248);
+    font-weight: 700;
+}
+
+.ad {
+    display: flex;
+    float: right;
+    max-width: 245px;
+    font-size: 234px;
+}
+
+.ad2 {
+    display: flex;
+    float: left;
+    width: 925px;
+    font-size: 130px;
+}
+
+.point {
+    display: block;
+    padding-top: 2%;
+    width: 925px;
+    /* height: 1800px; */
+}
+
+.point>ul {}
+
+.point li {
+    padding-top: 30px;
+    margin-bottom: 30px;
+    border-top: 1px solid rgb(111, 111, 111, 0.5);
+}
+
+.point h1 {}
+
+.pinglun {
+    display: inline-block;
+    width: 800px;
+}
+
+.pinglun>p {
+    margin: 10px 0px 10px 4px;
+}
+
+.users {
+    display: inline-block;
+    padding-top: 10px;
+    width: 100px;
+    vertical-align: top;
+}
+
+.users>* {
+    margin: 0px 20px;
+}
+
+.star {
+    color: red;
+    font-size: 16px;
+    display: block;
+    padding-top: 10px;
+    padding-left: 20px;
+    width: 100%;
+    height: 40px;
+    background-color: #f8f8f8;
+}
+
+.starbox {
+    display: inline-block;
+    vertical-align: bottom;
+    width: 98px;
+    height: 16px;
+}
+
+.starimg {
+    background-image: url(../image/star.png);
+    background-position: left top;
+    background-repeat: no-repeat;
+    height: 18px;
+}
+
+.date {
+    display: block;
+    margin: 5px 0px 0px 0px;
+    font-size: 14px;
+    font-weight: normal;
+    color: #999;
+}
+
+
+.sidebar {
+
+    float: right;
+    width: 245px;
+}
+
+.sidebar__module {
+    margin: 0 0 20px;
+}
+
+.sidebar__head {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    overflow: hidden;
+    border-bottom: 1px solid #ededed;
+}
+
+.sidebar__head h1,
+.sidebar__head h3 {
+    float: left;
+    font-size: 16px;
+    padding: 0;
+    font: 700 16px/38px;
+}
+
+.sidebar__head a {
+    float: right;
+    font-size: 12px;
+    font: 700 16px/38px;
+    text-decoration: none;
+}
+
+.side-rank .number-n1 .crown-icon,
+.drawer-tab__head .arrow {
+    background: url(https://icon.zol-img.com.cn/product/top/icon.png) no-repeat;
+}
+
+.drawer-tab {
+    padding: 0 0 5px;
+}
+
+.drawer-tab__head {
+    position: relative;
+    zoom: 1;
+    padding: 0 0 0 15px;
+    height: 34px;
+    overflow: hidden;
+    font: 16px/34px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.drawer-tab__head .arrow {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 9px;
+    height: 5px;
+}
+
+.drawer-tab__item {
+    padding: 8px 0 5px;
+}
+
+.drawer-tab__item h1 {
+    display: inline;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.drawer-tab__item li {
+    margin: 2px 0 0;
+    height: 34px;
+    overflow: hidden;
+    font: 14px/34px "Microsoft YaHei", "\5FAE\8F6F\96C5\9ED1";
+    cursor: pointer;
+}
+
+.drawer-tab__item li a,
+.drawer-tab__item li span {
+    display: block;
+    padding: 0 0 0 15px;
+}
+
+.drawer-tab__item li a:hover {
+    background: #ebf6ff;
+}
+
+.drawer-tab__item .active span {
+    background: #198ef6;
+    color: #fff;
+}
+
+.drawer-tab__fold .drawer-tab__item {
+    display: none;
+}
+
+.drawer-tab__fold .drawer-tab__head .arrow {
+    background-position: -47px -26px;
+}
+
+.drawer-tab__unfold .drawer-tab__item {
+    display: block;
+}
+
+.drawer-tab__unfold .drawer-tab__head .arrow {
+    background-position: -47px -32px;
+}
+
+.side-pro-list {
+    padding: 5px 0 0;
+}
+
+.side-pro-list li {
+    height: 36px;
+    line-height: 36px;
+    font-size: 14px;
+    word-break: break-all;
+    overflow: hidden;
+}
+
+.side-pro-list a {
+    color: #333;
+}
+
+.side-pro-list a:hover {
+    color: #198ef6;
+}
+
+.side-about {
+    position: relative;
+    margin-top: 20px;
+    padding: 20px 15px;
+    border: 1px solid #ededed;
+    background: #fff;
+}
+
+.about-logo {
+    display: block;
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    margin: 0 auto 15px;
+}
+
+.about-list li {
+    position: relative;
+    padding: 0 0 0 70px;
+    font-size: 14px;
+    line-height: 30px;
+}
+
+.about-list-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70px;
+    text-align: left;
+    color: #999;
+}
+
+.section {
+    margin-top: 20px;
+    margin-bottom: 44px;
+    display: block;
+    float: left;
+    width: 925px;
+}
+
+.section .section-header {
+    position: relative;
+    height: 60px;
+    border-bottom: 2px solid #e6e6e6;
+}
+
+.section-header {
+    position: relative;
+    height: 60px;
+    border-bottom: 2px solid #e6e6e6;
+}
+
+.next-view-list {
+    position: relative;
+    padding: 17px 0 0;
+    zoom: 1;
+    margin: 0 0 -8px -20px;
+}
+
+.next-view-list li {
+    position: relative;
+    float: left;
+    width: 260px;
+    height: 36px;
+    padding-left: 10px;
+    margin-left: 20px;
+    font-size: 16px;
+    line-height: 36px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    _display: inline;
+}
+
+.next-view-list .dot {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    font-size: 0;
+    overflow: hidden;
+    background: #ccc;
+}

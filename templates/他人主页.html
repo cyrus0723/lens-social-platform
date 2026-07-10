@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>个人主页</title>
+    <!-- 引入字体图标 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/users.css">
+    <style>
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <input type="checkbox" id="checkbox">
+        <label for="checkbox">
+            <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
+        </label>
+        <ul>
+            <li>
+                <img src="../static/image/therion.png" alt="">
+                <span>{{users.username}}的主页</span>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                    <span>个人资料</span>
+                </a>
+            </li>
+            <li>
+                <a href="/users/{{users.UID}}/post">
+                    <i class="fa fa-archive" aria-hidden="true"></i>
+                    <span>他的帖子</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i class="fa fa-users" aria-hidden="true"></i>
+                    <span>他的关注</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                    <span>他的收藏</span>
+                </a>
+            </li>
+            <li>
+                <a href="/">
+                    <i class="fa fa-list" aria-hidden="true"></i>
+                    <span>返回排行</span>
+                </a>
+            </li>
+        </ul>
+        <div class="main">
+            <div class="userdata">
+                <h1 class="show">个人资料</h1>
+                <ul>
+                    <li class="头像">
+                        <span>他的头像:</span>
+                        <img src="../static/image/therion.png" style="width: 160px;">
+                    </li>
+                    <li><span>UID:</span>{{users.UID}}</li>
+
+                    <li class="show">
+                        <span>用户名:</span>
+                        {{users.username}}
+                    </li>
+                    <li class="show">
+                        <span>简介:</span>
+                        {{users.jianjie}}
+                    </li>
+                    <li>
+                        <form action="" method="post">
+                            <input type="button" value="关注">
+                        </form>
+                    </li>
+                </ul>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取相关元素
+            var editButton = document.querySelector('.show button');
+            var submitButton = document.querySelector('.hide input[type="submit"]');
+            var showElements = document.querySelectorAll('.show');
+            var hideElements = document.querySelectorAll('.hide');
+            // 切换显示状态的函数
+            function toggleVisibility() {
+                showElements.forEach(function (element) {
+                    element.classList.toggle('show');
+                    element.classList.toggle('hide');
+                });
+                hideElements.forEach(function (element) {
+                    element.classList.toggle('show');
+                    element.classList.toggle('hide');
+                });
+            }
+            // 为编辑资料按钮添加点击事件
+            editButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                toggleVisibility();
+            });
+            // 为确认修改按钮添加点击事件
+            submitButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                // 这里可以执行表单验证逻辑
+                // 假设验证通过，继续执行
+                toggleVisibility(); // 切换显示状态
+                // 提交表单（示例代码，根据实际情况调整）
+                this.form.submit();
+            });
+        });
+    </script>
+
+</body>
+
+
+</html>
