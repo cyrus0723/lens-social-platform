@@ -3,45 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>登录页</title>
+    <title>ログインページ</title>
     <link rel="stylesheet" href="../static/css/login.css">
+
+    <style>
+        .translation-notice {
+            background: #fff4cc;
+            color: #5c4300;
+            border-bottom: 1px solid #e0c36b;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body>
+    <div class="translation-notice">AI翻訳のため、正確でない場合があります。</div>
     <div class="container">
         <div class="form-box">
-        <!-- 注册 -->
+        <!-- 登録 -->
         <div class="register-box hidden">
-            <h1>注册</h1>
+            <h1>登録</h1>
             <form action="/auth/register" method="POST">
-                <input type="text" placeholder="用户名" name="username">
-                <input type="email" placeholder="邮箱" name="email">
-                <input type="password" placeholder="密码" name="password">
-                <input type="password" placeholder="确认密码" name="password2">
-                <input type="submit" class="button" value="注册">
+                <input type="text" placeholder="ユーザー名" name="username">
+                <input type="email" placeholder="メール" name="email">
+                <input type="password" placeholder="パスワード" name="password">
+                <input type="password" placeholder="确认パスワード" name="password2">
+                <input type="submit" class="button" value="登録">
             </form>
         </div>
                 
-            <!-- 登录 -->
+            <!-- ログイン -->
             <div class="login-box">
-                <h1>登录</h1>
+                <h1>ログイン</h1>
                 <form action="/auth/login" method="POST">
-                    <input type="text" placeholder="用户名" name="username">
-                    <input type="password" placeholder="密码" name="password">
-                    <input type="submit" class="button" value="登录">
+                    <input type="text" placeholder="ユーザー名" name="username">
+                    <input type="password" placeholder="パスワード" name="password">
+                    <input type="submit" class="button" value="ログイン">
                 </form>
             </div>
         </div>
         <div class="con-box left">
-            <h2>欢迎来到<span>镜头排行</span></h2>
+            <h2>ようこそ<span>レンズ排行</span></h2>
             <img src="../static/image/therion.png" alt="">
-            <p>已有账号</p>
-            <button id="login">去登录</button>
+            <p>アカウントをお持ちの方</p>
+            <button id="login">去ログイン</button>
         </div>
         <div class="con-box right">
-            <h2>欢迎来到<span>镜头排行</span></h2>
+            <h2>ようこそ<span>レンズ排行</span></h2>
             <img src="../static/image/therion.png" alt="">
-            <p>没有账号？</p>
-            <button id="register">去注册</button>
+            <p>アカウントがありませんか？</p>
+            <button id="register">去登録</button>
         </div>
     </div>
     <script>
@@ -51,13 +64,13 @@
         let form_box=document.getElementsByClassName('form-box')[0];
         let register_box=document.getElementsByClassName('register-box')[0];
         let login_box=document.getElementsByClassName('login-box')[0];
-        // 注册按钮点击事件
+        // 登録按钮点击事件
         register.addEventListener('click',()=>{
             form_box.style.transform='translateX(80%)';
             login_box.classList.add('hidden');
             register_box.classList.remove('hidden');
         })
-        // 登录按钮点击事件
+        // ログイン按钮点击事件
         login.addEventListener('click',()=>{
             form_box.style.transform='translateX(0%)';
             register_box.classList.add('hidden');

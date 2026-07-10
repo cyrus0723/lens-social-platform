@@ -13,9 +13,9 @@ def login():
         user = users.query.filter_by(username=username).first()
 
         if not user:
-            return "用户名不存在！"
+            return "ユーザー名が存在しません！"
         if user.password != password:
-            return "密码错误！"
+            return "パスワードが違います！"
 
         session["user_id"] = user.UID
         return redirect(url_for("users.homepage", UID=user.UID))
@@ -32,20 +32,20 @@ def register():
         email = request.form.get("email")
 
         if not username or not password:
-            return "注册失败！用户名和密码不能为空！"
+            return "登録に失敗しました。ユーザー名とパスワードは必須です。"
         if users.query.filter_by(username=username).first():
-            return "注册失败！用户名已存在！"
+            return "登録に失敗しました。ユーザー名はすでに存在します。"
         if password != password2:
-            return "注册失败！两次输入密码不一致！"
+            return "登録に失敗しました。入力した2つのパスワードが一致しません。"
 
         new_user = users(
             username=username,
             password=password,
             email=email,
-            jianjie="还没有自我介绍",
+            jianjie="まだ自己紹介がありません",
         )
         db.session.add(new_user)
         db.session.commit()
-        return '注册成功！请<a href="/auth/login">登录</a>'
+        return '登録が完了しました！<a href="/auth/login">ログイン</a>してください'
 
     return render_template("登录页.html")

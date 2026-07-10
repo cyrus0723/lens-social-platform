@@ -40,12 +40,12 @@ def uploadreview(ranking):
     try:
         score = int(request.form.get("score") or 5)
     except ValueError:
-        return jsonify({"error": "评分不合法"}), 400
+        return jsonify({"error": "評価が不正です"}), 400
     if score < 1 or score > 10:
-        return jsonify({"error": "评分必须在 1 到 10 之间"}), 400
+        return jsonify({"error": "評価は1〜10の範囲で入力してください"}), 400
 
     if not body:
-        return jsonify({"error": "评论内容不能为空"}), 400
+        return jsonify({"error": "レビュー内容は空にできません"}), 400
 
     new_review = models_reviews(
         lensname=lens_item.lensname,

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>表格页</title>
+    <title>テーブル</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
@@ -21,16 +21,29 @@
     <!-- ICONS -->
     <link rel="apple-touch-icon" sizes="76x76" href="../static/assets/img/apple-icon.png">
     <link rel="icon" type="../static/image/png" sizes="96x96" href="../static/assets/img/favicon.png">
+
+    <style>
+        .translation-notice {
+            background: #fff4cc;
+            color: #5c4300;
+            border-bottom: 1px solid #e0c36b;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="translation-notice">AI翻訳のため、正確でない場合があります。</div>
     <!-- WRAPPER -->
     <div id="wrapper">
         <!-- NAVBAR -->
         <nav class="navbar navbar-default navbar-fixed-top">
             <div class="brand">
                 <a href=""><img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" 
-                                alt="Logo未加载" 
+                                alt="ロゴを読み込めません"
                                 class="img-responsive logo" 
                                 style="height: 22px;"></a>
             </div>
@@ -47,9 +60,9 @@
             <div class="sidebar-scroll">
                 <nav>
                     <ul class="nav">
-                        <li><a href="/" class=""><i class="lnr lnr-home"></i> <span>返回</span></a></li>
-                        <li><a href="/lens/chart" class=""><i class="lnr lnr-chart-bars"></i> <span>图表</span></a></li>
-                        <li><a href="" class="active"><i class="lnr lnr-dice"></i> <span>表格</span></a></li>
+                        <li><a href="/" class=""><i class="lnr lnr-home"></i> <span>戻る</span></a></li>
+                        <li><a href="/lens/chart" class=""><i class="lnr lnr-chart-bars"></i> <span>チャート</span></a></li>
+                        <li><a href="" class="active"><i class="lnr lnr-dice"></i> <span>テーブル</span></a></li>
                     </ul>
                 </nav>
             </div>
@@ -60,7 +73,7 @@
 			<!-- MAIN CONTENT -->
 			<div class="main-content">
 				<div class="container-fluid">
-					<h3 class="page-title">镜头热度TOP50全部表格</h3>
+					<h3 class="page-title">人気レンズTOP50 全データテーブル</h3>
 					<div class="row">
 						<div class="col-md-12">
 							<!-- BASIC TABLE -->
@@ -72,17 +85,17 @@
 									<table class="table">
 										<thead>
 											<tr>
-                                                <th>排名</th>
-                                                <th>型号</th>
-                                                <th>价格</th>
-                                                <th>镜头重量</th>
-                                                <th>镜头用途</th>
-                                                <th>镜头画幅</th>
-                                                <th>镜头分类</th>
-                                                <th>镜头卡口</th>
-                                                <th>滤镜尺寸</th>
-                                                <th>最大光圈</th>
-                                                <th>最近对焦距离</th>
+                                                <th>順位</th>
+                                                <th>モデル</th>
+                                                <th>価格</th>
+                                                <th>レンズ重量</th>
+                                                <th>レンズ用途</th>
+                                                <th>レンズ画幅</th>
+                                                <th>レンズ分类</th>
+                                                <th>レンズ卡口</th>
+                                                <th>フィルター径</th>
+                                                <th>最大絞り</th>
+                                                <th>最短撮影距離</th>
                                             </tr>
 										</thead>
 										<tbody id="top3"></tbody>

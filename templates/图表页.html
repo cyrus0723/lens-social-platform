@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>图表页</title>
+    <title>チャート</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
@@ -31,16 +31,33 @@
         #myWordChart {
             min-height: 600px;
         }
+
+        #pie {
+            height: 470px;
+        }
+    </style>
+
+    <style>
+        .translation-notice {
+            background: #fff4cc;
+            color: #5c4300;
+            border-bottom: 1px solid #e0c36b;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
     </style>
 </head>
 
 <body>
+    <div class="translation-notice">AI翻訳のため、正確でない場合があります。</div>
     <!-- WRAPPER -->
     <div id="wrapper">
         <!-- NAVBAR -->
         <nav class="navbar navbar-default navbar-fixed-top">
             <div class="brand">
-                <a href=""><img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="Logo未加载"
+                <a href=""><img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="ロゴを読み込めません"
                         class="img-responsive logo" style="height: 22px;"></a>
             </div>
             <div class="container-fluid">
@@ -56,9 +73,9 @@
             <div class="sidebar-scroll">
                 <nav>
                     <ul class="nav">
-                        <li><a href="/" class=""><i class="lnr lnr-home"></i> <span>返回</span></a></li>
-                        <li><a href="" class="active"><i class="lnr lnr-chart-bars"></i> <span>图表</span></a></li>
-                        <li><a href="/lens/table" class=""><i class="lnr lnr-dice"></i> <span>表格</span></a></li>
+                        <li><a href="/" class=""><i class="lnr lnr-home"></i> <span>戻る</span></a></li>
+                        <li><a href="" class="active"><i class="lnr lnr-chart-bars"></i> <span>チャート</span></a></li>
+                        <li><a href="/lens/table" class=""><i class="lnr lnr-dice"></i> <span>テーブル</span></a></li>
                     </ul>
                 </nav>
             </div>
@@ -71,8 +88,8 @@
                     <!-- OVERVIEW -->
                     <div class="panel panel-headline">
                         <div class="panel-heading">
-                            <h3 class="panel-title">热门镜头TOP50详细数据图表</h3>
-                            <p class="panel-subtitle">数据来源于中关村在线</p>
+                            <h3 class="panel-title">人気レンズTOP50 詳細データチャート</h3>
+                            <p class="panel-subtitle">データ出典：ZOLオンライン</p>
                         </div>
                         <div class="panel-body">
                             <div class="row">
@@ -81,7 +98,7 @@
                                         <span class="icon"><i class="fa fa-bar-chart"></i></span>
                                         <p>
                                             <span class="number">748</span>
-                                            <span class="title">平均重量/克</span>
+                                            <span class="title">平均重量/g</span>
                                         </p>
                                     </div>
                                 </div>
@@ -90,7 +107,7 @@
                                         <span class="icon"><i class="fa fa-shopping-bag"></i></span>
                                         <p>
                                             <span class="number">8319</span>
-                                            <span class="title">平均价格/元</span>
+                                            <span class="title">平均価格/元</span>
                                         </p>
                                     </div>
                                 </div>
@@ -99,7 +116,7 @@
                                         <span class="icon"><i class="fa fa-eye"></i></span>
                                         <p>
                                             <span class="number">274,678</span>
-                                            <span class="title">浏览量</span>
+                                            <span class="title">閲覧数</span>
                                         </p>
                                     </div>
                                 </div>
@@ -108,23 +125,23 @@
                                         <span class="icon"><i class="fa fa-bar-chart"></i></span>
                                         <p>
                                             <span class="number">78%</span>
-                                            <span class="title">御三家</span>
+                                            <span class="title">主要3社</span>
                                         </p>
                                     </div>
                                 </div>
                             </div>
-                            <!-- 第一行图表 -->
+                            <!-- 第一行チャート -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="card" id="pie"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myPieChart = echarts.init(document.getElementById('pie'));
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         var option = {
                                             title: {
-                                                text: '镜头卡口类型统计',
-                                                subtext: '数据来源于热门镜头TOP50',
+                                                text: 'レンズ卡口类型统计',
+                                                subtext: 'データ出典：人気レンズTOP50',
                                                 left: 'center',
                                                 top: 'top'
                                             },
@@ -133,7 +150,14 @@
                                             },
                                             legend: {
                                                 left: 'center',
-                                                top: 'bottom'
+                                                bottom: 12,
+                                                width: '86%',
+                                                itemWidth: 28,
+                                                itemHeight: 14,
+                                                itemGap: 12,
+                                                textStyle: {
+                                                    fontSize: 13
+                                                }
                                             },
                                             itemStyle: {
                                                 borderRadius: 2,
@@ -142,16 +166,25 @@
                                             },
                                             series: [
                                                 {
-                                                    name: '镜头卡口',
+                                                    name: 'レンズ卡口',
                                                     type: 'pie',
-                                                    radius: ['15%', '35%'],
+                                                    center: ['50%', '42%'],
+                                                    radius: ['15%', '30%'],
+                                                    label: {
+                                                        width: 78,
+                                                        overflow: 'truncate'
+                                                    },
+                                                    labelLine: {
+                                                        length: 14,
+                                                        length2: 12
+                                                    },
                                                     data: [
-                                                        { name: '索尼E卡口', value: 15 },
-                                                        { name: '佳能RF卡口', value: 11 },
-                                                        { name: '尼康Z卡口', value: 6 },
-                                                        { name: '佳能EF卡口', value: 6 },
-                                                        { name: '索尼FE卡口', value: 5 },
-                                                        { name: '其他卡口', value: 7 }
+                                                        { name: 'ソニーEマウント', value: 15 },
+                                                        { name: 'キヤノンRFマウント', value: 11 },
+                                                        { name: 'ニコンZマウント', value: 6 },
+                                                        { name: 'キヤノンEFマウント', value: 6 },
+                                                        { name: 'ソニーFEマウント', value: 5 },
+                                                        { name: 'その他のマウント', value: 7 }
                                                     ],
                                                     emphasis: {
                                                         itemStyle: {
@@ -163,7 +196,7 @@
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myPieChart.setOption(option);
 
                                         window.addEventListener('resize', () => { myPieChart.resize(); })
@@ -172,21 +205,21 @@
                                 <div class="col-md-6">
                                     <div class="card" id="bar"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myChart = echarts.init(document.getElementById('bar'));
 
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         var option = {
                                             title: {
-                                                text: '镜头焦段统计',
-                                                subtext: '数据来源于热门镜头TOP50',
+                                                text: 'レンズ焦段统计',
+                                                subtext: 'データ出典：人気レンズTOP50',
                                                 left: 'center',
                                                 top: 'top',
                                             },
                                             tooltip: {
                                             },
                                             xAxis: {
-                                                data: ['超广角', '广角', '标准', '中长焦', '长焦', '超长焦']
+                                                data: ['超広角', '広角', '標準', '中望遠', '望遠', '超望遠']
                                             },
                                             yAxis: {
                                                 type: 'value'
@@ -210,7 +243,7 @@
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myChart.setOption(option);
 
                                         window.addEventListener('resize', () => { myChart.resize(); })
@@ -218,19 +251,19 @@
 
                                 </div>
                             </div>
-                            <!-- 第二行图表 -->
+                            <!-- 第二行チャート -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="card" id="boxplot"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myChart = echarts.init(document.getElementById('boxplot'));
 
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         var option = {
                                             title: {
-                                                text: '价格统计',
-                                                subtext: '数据来源于热门镜头TOP50',
+                                                text: '価格统计',
+                                                subtext: 'データ出典：人気レンズTOP50',
                                                 left: 'center',
                                                 top: 'top',
                                             },
@@ -244,7 +277,7 @@
                                                 {
                                                     transform: {
                                                         type: 'boxplot',
-                                                        config: { itemNameFormatter: '价格' }
+                                                        config: { itemNameFormatter: '価格' }
                                                     }
                                                 },
                                                 {
@@ -276,7 +309,7 @@
                                             },
                                             yAxis: {
                                                 type: 'value',
-                                                name: '人民币/元',
+                                                name: '人民元',
                                                 splitArea: {
                                                     show: true
                                                 }
@@ -294,7 +327,7 @@
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myChart.setOption(option);
                                         window.addEventListener('resize', () => { myChart.resize(); })
                                     </script>
@@ -302,15 +335,15 @@
                                 <div class="col-md-6">
                                     <div class="card" id="line"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myChart = echarts.init(document.getElementById('line'));
 
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         const colors = ['#5470C6', '#EE6666'];
                                         var option = {
                                             title: {
-                                                text: '滤镜尺寸与最大光圈统计',
-                                                subtext: '数据来源于热门镜头TOP50',
+                                                text: 'フィルター径与最大絞り统计',
+                                                subtext: 'データ出典：人気レンズTOP50',
                                                 left: 'center',
                                                 top: 'top',
                                             },
@@ -387,7 +420,7 @@
                                             ],
                                             series: [
                                                 {
-                                                    name: '滤镜尺寸',
+                                                    name: 'フィルター径',
                                                     type: 'line',
                                                     xAxisIndex: 1,
                                                     smooth: true,
@@ -397,7 +430,7 @@
                                                     data: [1, 2, 4, 2, 1, 1, 2, 11, 4, 14, 8]
                                                 },
                                                 {
-                                                    name: '最大光圈',
+                                                    name: '最大絞り',
                                                     type: 'line',
                                                     smooth: true,
                                                     emphasis: {
@@ -407,25 +440,25 @@
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myChart.setOption(option);
 
                                         window.addEventListener('resize', () => { myChart.resize(); })
                                     </script>
                                 </div>
                             </div>
-                            <!-- 第三行图表 -->
+                            <!-- 第三行チャート -->
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="card" id="pie2" style="height: 600px;"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myChart = echarts.init(document.getElementById('pie2'));
 
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         var option = {
                                             title: {
-                                                text: '镜头画幅与分类占比',
+                                                text: 'レンズ画幅与分类占比',
                                                 left: 'center'
                                             },
                                             tooltip: {
@@ -439,7 +472,7 @@
 
                                             series: [
                                                 {
-                                                    name: '镜头画幅与分类占比',
+                                                    name: 'レンズ画幅与分类占比',
                                                     type: 'pie',
                                                     selectedMode: 'single',
                                                     label: {
@@ -451,13 +484,13 @@
                                                         show: false
                                                     },
                                                     data: [
-                                                        { value: 37, name: '微单镜头' },
-                                                        { value: 13, name: '单反镜头', selected: true }
+                                                        { value: 37, name: '微单レンズ' },
+                                                        { value: 13, name: '单反レンズ', selected: true }
 
                                                     ]
                                                 },
                                                 {
-                                                    name: '镜头画幅与分类占比',
+                                                    name: 'レンズ画幅与分类占比',
                                                     type: 'pie',
                                                     radius: ['30%', '45%'],
                                                     label: {
@@ -467,12 +500,12 @@
                                                         length: 0
                                                     },
                                                     data: [
-                                                        { value: 42, name: '全画幅镜头' },
-                                                        { value: 8, name: '半画幅镜头' },
+                                                        { value: 42, name: 'フルサイズレンズ' },
+                                                        { value: 8, name: '半画幅レンズ' },
                                                     ]
                                                 },
                                                 {
-                                                    name: '镜头画幅与分类占比',
+                                                    name: 'レンズ画幅与分类占比',
                                                     type: 'pie',
                                                     radius: ['55%', '70%'],
                                                     labelLine: {
@@ -511,41 +544,41 @@
                                                         }
                                                     },
                                                     data: [
-                                                        { value: 30, name: '全画幅微单镜头' },
-                                                        { value: 7, name: '半画幅微单镜头' },
-                                                        { value: 12, name: '全画幅单反镜头' },
-                                                        { value: 1, name: '半画幅单反镜头' },
+                                                        { value: 30, name: 'フルサイズ微单レンズ' },
+                                                        { value: 7, name: '半画幅微单レンズ' },
+                                                        { value: 12, name: 'フルサイズ单反レンズ' },
+                                                        { value: 1, name: '半画幅单反レンズ' },
                                                     ]
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myChart.setOption(option);
 
                                         window.addEventListener('resize', () => { myChart.resize(); })
                                     </script>
                                 </div>
                             </div>
-                            <!-- 第四行图表 -->
+                            <!-- 第四行チャート -->
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="card" id="myWordChart" style="height: 600px;"></div>
                                     <script type="text/javascript">
-                                        // 基于准备好的dom，初始化echarts实例
+                                        // 準備されたDOMをもとにEChartsインスタンスを初期化
                                         var myChart = echarts.init(document.getElementById('myWordChart'));
 
-                                        // 指定图表的配置项和数据
+                                        // 指定チャート的配置项和数据
                                         var option = {
                                             title: {
-                                                text: '镜头热门关键词统计',
-                                                subtext: '数据来源于热门镜头TOP50',
+                                                text: 'レンズ热门关键词统计',
+                                                subtext: 'データ出典：人気レンズTOP50',
                                                 left: 'center',
                                                 top: 'top'
                                             },
                                             tooltip: {},
                                             series: [
                                                 {
-                                                    name: '镜头数',
+                                                    name: 'レンズ数',
                                                     type: 'wordCloud',
                                                     width: '100%',
                                                     height: '100%',
@@ -575,36 +608,36 @@
                                                         }
                                                     },
                                                     data: [
-                                                        { 'name': '全画幅', 'value': 42 },
-                                                        { 'name': '微单镜头', 'value': 37 },
-                                                        { 'name': '万元以下', 'value': 29 },
+                                                        { 'name': 'フルサイズ', 'value': 42 },
+                                                        { 'name': '微单レンズ', 'value': 37 },
+                                                        { 'name': '1万元以下', 'value': 29 },
                                                         { 'name': 'E卡口', 'value': 25 },
-                                                        { 'name': '标准变焦', 'value': 19 },
-                                                        { 'name': '大三元', 'value': 18 },
-                                                        { 'name': '佳能', 'value': 17 },
-                                                        { 'name': '单反镜头', 'value': 13 },
-                                                        { 'name': '索尼', 'value': 13 },
+                                                        { 'name': '標準变焦', 'value': 19 },
+                                                        { 'name': '大三元レンズ', 'value': 18 },
+                                                        { 'name': 'キヤノン', 'value': 17 },
+                                                        { 'name': '单反レンズ', 'value': 13 },
+                                                        { 'name': 'ソニー', 'value': 13 },
                                                         { 'name': 'RF卡口', 'value': 11},
-                                                        { 'name': '中长焦', 'value': 11 },
-                                                        { 'name': '尼康', 'value': 9 },
+                                                        { 'name': '中望遠', 'value': 11 },
+                                                        { 'name': 'ニコン', 'value': 9 },
                                                         { 'name': '大变焦', 'value': 9 },
                                                         { 'name': '大光定', 'value': 9 },
                                                         { 'name': 'APS-C', 'value': 8 },
                                                         { 'name': '腾龙', 'value': 6 },
-                                                        { 'name': '广角', 'value': 5 },
+                                                        { 'name': '広角', 'value': 5 },
                                                         { 'name': '适马', 'value': 4 },
-                                                        { 'name': '超长焦', 'value': 4 },
-                                                        { 'name': '长焦', 'value': 3 },
+                                                        { 'name': '超望遠', 'value': 4 },
+                                                        { 'name': '望遠', 'value': 3 },
                                                         { 'name': 'F2.5', 'value': 1 },
                                                         { 'name': '小三元', 'value': 1 },
                                                         { 'name': '富士', 'value': 1 },
                                                         { 'name': '微距', 'value': 1 },
-                                                        { 'name': '超广角', 'value': 1 }
+                                                        { 'name': '超広角', 'value': 1 }
                                                     ]
                                                 }
                                             ]
                                         };
-                                        // 使用刚指定的配置项和数据显示图表。
+                                        // 使用刚指定的配置项和数据显示チャート。
                                         myChart.setOption(option);
 
                                         window.addEventListener('resize', () => { myChart.resize(); })

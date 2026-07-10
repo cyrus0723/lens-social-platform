@@ -30,10 +30,10 @@ def update_profile():
 
     try:
         db.session.commit()
-        return f'修改成功！<a href="/users/{user.UID}">返回</a>'
+        return f'変更しました！<a href="/users/{user.UID}">戻る</a>'
     except Exception as exc:
         db.session.rollback()
-        return jsonify({"success": False, "message": "资料更新失败：" + str(exc)}), 500
+        return jsonify({"success": False, "message": "プロフィール更新に失敗しました：" + str(exc)}), 500
 
 
 @users.route("/reset", methods=["GET", "POST"])
@@ -48,24 +48,24 @@ def reset():
         new_password2 = request.form.get("password2")
 
         if user.password != old_password:
-            return "原密码错误！"
+            return "原パスワードが違います！"
         if user.password == new_password:
-            return "新密码不能与原密码相同！"
+            return "新しいパスワードは現在のパスワードと同じにできません！"
         if new_password != new_password2:
-            return "两次输入的新密码不一致！"
+            return "入力した2つの新しいパスワードが一致しません！"
 
         user.password = new_password
         db.session.commit()
         session.pop("user_id", None)
-        return '重置密码成功！<a href="/auth/login">重新登录</a>'
+        return 'パスワードを変更しました！<a href="/auth/login">再ログイン</a>してください'
 
     return f"""
-        调试用：账号是{user.username}，密码是{user.password}
+        デバッグ用：アカウントは{user.username}、パスワードは{user.password}
         <form action="/users/reset" method="POST">
-            原密码：<input type="password" name="password"><br>
-            新密码：<input type="password" name="password1"><br>
-            确认新密码：<input type="password" name="password2"><br>
-            <input type="submit" value="确认修改">
+            現在のパスワード：<input type="password" name="password"><br>
+            新しいパスワード：<input type="password" name="password1"><br>
+            确认新しいパスワード：<input type="password" name="password2"><br>
+            <input type="submit" value="変更を確定">
         </form>
     """
 
@@ -73,7 +73,7 @@ def reset():
 @users.route("/logout")
 def logout():
     session.pop("user_id", None)
-    return '已退出登录！<a href="/">返回排行页</a>'
+    return '已退出登录！<a href="/">戻る排行页</a>'
 
 
 @users.route("/<int:UID>/post")

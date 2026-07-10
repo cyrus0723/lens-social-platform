@@ -4,7 +4,7 @@
 <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-    <title>个人主页</title>
+    <title>マイページ</title>
     <!-- 引入字体图标 -->
     <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/users.css">
@@ -13,9 +13,22 @@
             display: none;
         }
     </style>
+
+    <style>
+        .translation-notice {
+            background: #fff4cc;
+            color: #5c4300;
+            border-bottom: 1px solid #e0c36b;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="translation-notice">AI翻訳のため、正確でない場合があります。</div>
     <div class="navbar">
         <input type="checkbox" id="checkbox">
         <label for="checkbox">
@@ -24,60 +37,60 @@
         <ul>
             <li>
                 <img src="../static/image/therion.png" alt="">
-                <span>{{users.username}}的主页</span>
+                <span>{{users.username}}的ホーム</span>
             </li>
             <li>
                 <a href="javascript:void(0)">
                     <i class="fa fa-user-circle-o" aria-hidden="true"></i>
-                    <span>个人资料</span>
+                    <span>プロフィール</span>
                 </a>
             </li>
             <li>
                 <a href="/users/{{users.UID}}/post">
                     <i class="fa fa-archive" aria-hidden="true"></i>
-                    <span>他的帖子</span>
+                    <span>このユーザーの投稿</span>
                 </a>
             </li>
             <li>
                 <a href="javascript:void(0)">
                     <i class="fa fa-users" aria-hidden="true"></i>
-                    <span>他的关注</span>
+                    <span>このユーザーのフォロー</span>
                 </a>
             </li>
             <li>
                 <a href="javascript:void(0)">
                     <i class="fa fa-star" aria-hidden="true"></i>
-                    <span>他的收藏</span>
+                    <span>このユーザーのお気に入り</span>
                 </a>
             </li>
             <li>
                 <a href="/">
                     <i class="fa fa-list" aria-hidden="true"></i>
-                    <span>返回排行</span>
+                    <span>ランキングへ戻る</span>
                 </a>
             </li>
         </ul>
         <div class="main">
             <div class="userdata">
-                <h1 class="show">个人资料</h1>
+                <h1 class="show">プロフィール</h1>
                 <ul>
                     <li class="头像">
-                        <span>他的头像:</span>
+                        <span>ユーザー画像:</span>
                         <img src="../static/image/therion.png" style="width: 160px;">
                     </li>
                     <li><span>UID:</span>{{users.UID}}</li>
 
                     <li class="show">
-                        <span>用户名:</span>
+                        <span>ユーザー名:</span>
                         {{users.username}}
                     </li>
                     <li class="show">
-                        <span>简介:</span>
+                        <span>自己紹介:</span>
                         {{users.jianjie}}
                     </li>
                     <li>
                         <form action="" method="post">
-                            <input type="button" value="关注">
+                            <input type="button" value="フォロー">
                         </form>
                     </li>
                 </ul>
@@ -105,12 +118,12 @@
                     element.classList.toggle('hide');
                 });
             }
-            // 为编辑资料按钮添加点击事件
+            // 为編集按钮添加点击事件
             editButton.addEventListener('click', function (event) {
                 event.preventDefault();
                 toggleVisibility();
             });
-            // 为确认修改按钮添加点击事件
+            // 为変更を確定按钮添加点击事件
             submitButton.addEventListener('click', function (event) {
                 event.preventDefault();
                 // 这里可以执行表单验证逻辑

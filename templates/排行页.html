@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>排行页</title>
+    <title>ランキング</title>
 
     <!-- <link rel="stylesheet" href="css/project.css">
     <link rel="stylesheet" href="css/style.css">
@@ -21,39 +21,52 @@
             border: 1px solid black;
         } */
     </style>
+
+    <style>
+        .translation-notice {
+            background: #fff4cc;
+            color: #5c4300;
+            border-bottom: 1px solid #e0c36b;
+            padding: 8px 16px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="translation-notice">AI翻訳のため、正確でない場合があります。</div>
     <div class="header">
         <div id="导航栏" class="top">
-            <a href="/" target="">排行页</a>
-            <a href="/lens/1" target="">详情页</a>
-            <a href="/lens/chart" target="">图表页</a>
-            <a href="/lens/table" target="">表格页</a>
+            <a href="/" target="">ランキング</a>
+            <a href="/lens/1" target="">詳細ページ</a>
+            <a href="/lens/chart" target="">チャート</a>
+            <a href="/lens/table" target="">テーブル</a>
             {% if not session.get('user_id') %}
-            <a href="/auth/login" target="_self" style="color:#198ef6;float: right;font-size: 14px;">登录</a>
+            <a href="/auth/login" target="_self" style="color:#198ef6;float: right;font-size: 14px;">ログイン</a>
             {% else %}
             <a href="/users/{{session.get('user_id')}}" target="_self"
-                style="color:#198ef6;float: right;font-size: 14px;">主页</a>
+                style="color:#198ef6;float: right;font-size: 14px;">ホーム</a>
             {% endif %}
         </div>
         <div class="logo">
-            <img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="图片未加载">
+            <img src="https://icon.zol-img.com.cn/mainpage/2019logo/logo-rank.png" alt="画像未加载">
             <div class="search">
                 <form class="" id="" action="/search" method="post">
-                    <input id="keyword" name="keyword" type="text" value="请输入搜索关键词">
-                    <input id="search" type="submit" hidefocus="true" value="搜索">
+                    <input id="keyword" name="keyword" type="text" value="検索キーワードを入力">
+                    <input id="search" type="submit" hidefocus="true" value="検索">
                 </form>
             </div>
         </div>
         <div class="index">
-            <a href="">主页</a>
+            <a href="">ホーム</a>
             >
-            <a href="">项目</a>
+            <a href="">プロジェクト</a>
             >
-            <a href="">中关村镜头排行榜</a>
+            <a href="">ZOLレンズランキング</a>
             >
-            <a href="">镜头热度排行榜</a>
+            <a href="">レンズ人気ランキング</a>
         </div>
     </div>
 
@@ -61,20 +74,20 @@
         <div class="sidebar">
             <div id="_j_fold_tab" class="sidebar__module">
                 <div class="sidebar__head">
-                    <h3>数据看板</h3>
-                    <a href="/lens/chart">更多数据>></a>
+                    <h3>データダッシュボード</h3>
+                    <a href="/lens/chart">さらに表示 >></a>
                 </div>
                 <div id="pie"></div>
                 <script type="text/javascript">
-                    // 基于准备好的dom，初始化echarts实例
+                    // 準備されたDOMをもとにEChartsインスタンスを初期化
                     var myChart = echarts.init(document.getElementById('pie'));
 
-                    // 指定图表的配置项和数据
+                    // 指定チャート的配置项和数据
                     var option = {
 
                         title: {
-                            text: '镜头卡口类型统计',
-                            subtext: '数据来源于热门镜头TOP50',
+                            text: 'レンズ卡口类型统计',
+                            subtext: 'データ出典：人気レンズTOP50',
                             left: 'center',
                             top: 'top',
                         },
@@ -87,16 +100,16 @@
                         },
                         series: [
                             {
-                                name: '镜头卡口',
+                                name: 'レンズ卡口',
                                 type: 'pie',
                                 radius: '35%',
                                 data: [
-                                    { name: '索尼E卡口', value: 15 },
-                                    { name: '佳能RF卡口', value: 11 },
-                                    { name: '尼康Z卡口', value: 6 },
-                                    { name: '佳能EF卡口', value: 6 },
-                                    { name: '索尼FE卡口', value: 5 },
-                                    { name: '其他卡口', value: 7 }
+                                    { name: 'ソニーEマウント', value: 15 },
+                                    { name: 'キヤノンRFマウント', value: 11 },
+                                    { name: 'ニコンZマウント', value: 6 },
+                                    { name: 'キヤノンEFマウント', value: 6 },
+                                    { name: 'ソニーFEマウント', value: 5 },
+                                    { name: 'その他のマウント', value: 7 }
                                 ],
                                 emphasis: {
                                     itemStyle: {
@@ -108,26 +121,26 @@
                             }
                         ]
                     };
-                    // 使用刚指定的配置项和数据显示图表。
+                    // 使用刚指定的配置项和数据显示チャート。
                     myChart.setOption(option);
                 </script>
                 <div id="bar"></div>
                 <script type="text/javascript">
-                    // 基于准备好的dom，初始化echarts实例
+                    // 準備されたDOMをもとにEChartsインスタンスを初期化
                     var myChart = echarts.init(document.getElementById('bar'));
 
-                    // 指定图表的配置项和数据
+                    // 指定チャート的配置项和数据
                     var option = {
                         title: {
-                            text: '镜头焦段统计',
-                            subtext: '数据来源于热门镜头TOP50',
+                            text: 'レンズ焦段统计',
+                            subtext: 'データ出典：人気レンズTOP50',
                             left: 'center',
                             top: 'top',
                         },
                         tooltip: {
                         },
                         xAxis: {
-                            data: ['广角', '标准', '长焦']
+                            data: ['広角', '標準', '望遠']
                         },
                         yAxis: {
                             type: 'value'
@@ -148,18 +161,18 @@
                             }
                         ]
                     };
-                    // 使用刚指定的配置项和数据显示图表。
+                    // 使用刚指定的配置项和数据显示チャート。
                     myChart.setOption(option);
                 </script>
                 <div id="boxplot"></div>
                 <script type="text/javascript">
-                    // 基于准备好的dom，初始化echarts实例
+                    // 準備されたDOMをもとにEChartsインスタンスを初期化
                     var myChart = echarts.init(document.getElementById('boxplot'));
 
-                    // 指定图表的配置项和数据
+                    // 指定チャート的配置项和数据
                     var option = {
                         title: {
-                            text: '价格统计',
+                            text: '価格统计',
                             left: 'center',
                             top: 'top',
                         },
@@ -173,7 +186,7 @@
                             {
                                 transform: {
                                     type: 'boxplot',
-                                    config: { itemNameFormatter: '价格' }
+                                    config: { itemNameFormatter: '価格' }
                                 }
                             },
                             {
@@ -205,7 +218,7 @@
                         },
                         yAxis: {
                             type: 'value',
-                            name: '人民币/元',
+                            name: '人民元',
                             splitArea: {
                                 show: true
                             }
@@ -223,45 +236,45 @@
                             }
                         ]
                     };
-                    // 使用刚指定的配置项和数据显示图表。
+                    // 使用刚指定的配置项和数据显示チャート。
                     myChart.setOption(option);
                 </script>
             </div>
 
             <div class="sidebar__module">
                 <div class="sidebar__head">
-                    <h3>镜头新品推荐</h3>
+                    <h3>新製品レンズおすすめ</h3>
                 </div>
                 <ul class="side-pro-list">
                     <li>
-                        <a href="" title="尼康尼克尔 Z 600mm f/6.3 VR S">尼康尼克尔 Z 600mm f/6.3 VR S</a>
+                        <a href="" title="ニコン尼克尔 Z 600mm f/6.3 VR S">ニコン尼克尔 Z 600mm f/6.3 VR S</a>
                     </li>
                     <li>
-                        <a href="" title="星曜 AF50mm F1.4 【套餐一】标配+星曜多层UV镜">星曜 AF50mm F1.4 【套餐一】标配+星曜多层UV镜</a>
+                        <a href="" title="AstrHori AF50mm F1.4 【セット1】標準セット+AstrHoriマルチコートUVフィルター">AstrHori AF50mm F1.4 【セット1】標準セット+AstrHoriマルチコートUVフィルター</a>
                     </li>
                     <li>
-                        <a href="" title="星曜 AF50mm F1.4 官方标配">星曜 AF50mm F1.4 官方标配</a>
+                        <a href="" title="AstrHori AF50mm F1.4 標準セット">AstrHori AF50mm F1.4 標準セット</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1972825.shtml">远光YGEHA002</a>
+                        <a href="https://detail.zol.com.cn/lens/index1972825.shtml">YuanGuangYGEHA002</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1971209.shtml">美科 50mmF1.8</a>
+                        <a href="https://detail.zol.com.cn/lens/index1971209.shtml">Meike 50mmF1.8</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1968512.shtml">美科 85 1.4E E卡口</a>
+                        <a href="https://detail.zol.com.cn/lens/index1968512.shtml">Meike 85 1.4E E卡口</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1968511.shtml">美科 85 1.4Z Z卡口</a>
+                        <a href="https://detail.zol.com.cn/lens/index1968511.shtml">Meike 85 1.4Z Z卡口</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1966984.shtml">七工匠14mm T2.9 Cine 佳能RF</a>
+                        <a href="https://detail.zol.com.cn/lens/index1966984.shtml">7Artisans14mm T2.9 Cine キヤノンRF</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1966983.shtml">七工匠14mm T2.9 Cine 尼康Z</a>
+                        <a href="https://detail.zol.com.cn/lens/index1966983.shtml">7Artisans14mm T2.9 Cine ニコンZ</a>
                     </li>
                     <li>
-                        <a href="https://detail.zol.com.cn/lens/index1966982.shtml">七工匠14mm T2.9 Cine 索尼FE</a>
+                        <a href="https://detail.zol.com.cn/lens/index1966982.shtml">7Artisans14mm T2.9 Cine ソニーFE</a>
                     </li>
                 </ul>
             </div>
@@ -269,45 +282,45 @@
 
         <div class="section">
             <div class="section__head">
-                <h3>热门镜头排行榜</h3>
-                <div class="source">数据来源：ZDC 互联网消费调研中心</div>
+                <h3>人気レンズランキング</h3>
+                <div class="source">データ出典：ZDC インターネット消費調査センター</div>
             </div>
 
             <div class="rank-list">
                 <div class="rank-list__head">
-                    <div class="rank-list__cell cell-1">排名</div>
-                    <div class="rank-list__cell cell-2">图片</div>
-                    <div class="rank-list__cell cell-3">型号</div>
-                    <div class="rank-list__cell cell-4">价格</div>
-                    <div class="rank-list__cell cell-5">热度</div>
-                    <div class="rank-list__cell cell-6">评分</div>
+                    <div class="rank-list__cell cell-1">順位</div>
+                    <div class="rank-list__cell cell-2">画像</div>
+                    <div class="rank-list__cell cell-3">モデル</div>
+                    <div class="rank-list__cell cell-4">価格</div>
+                    <div class="rank-list__cell cell-5">人気度</div>
+                    <div class="rank-list__cell cell-6">評価</div>
                 </div>
 
                 <!-- 测试组 -->
                 {% for len in lens %}
                 <div class="rank-list__item clearfix">
                     <div class="rank-list__cell cell-1">
-                        <div class="rank__number 排名">{{len.ranking}}</div>
+                        <div class="rank__number 順位">{{len.ranking}}</div>
                     </div>
 
                     <div class="rank-list__cell cell-2">
                         <div class="rank__pic">
-                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">
-                                <img width="60" height="45" src="{{len.links}}" alt="图片未加载">
+                            <a id="链接" class="順位" href="/lens/{{len.ranking}}">
+                                <img width="60" height="45" src="{{len.links}}" alt="画像未加载">
                             </a>
                         </div>
                     </div>
 
                     <div class="rank-list__cell cell-3">
                         <div class="rank__name">
-                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">{{len.lensname}}</a>
+                            <a id="链接" class="順位" href="/lens/{{len.ranking}}">{{len.lensname}}</a>
                         </div>
                         <p class="_j_pro_info_count">
-                            <a id="链接" class="排名" href="/lens/{{len.ranking}}">综合介绍</a>
-                            |<a href="">参数</a>
-                            |<a href="">图片</a>
-                            |<a href="">点评</a>
-                            |<a href="">评测</a>
+                            <a id="链接" class="順位" href="/lens/{{len.ranking}}">総合紹介</a>
+                            |<a href="">仕様</a>
+                            |<a href="">画像</a>
+                            |<a href="">レビュー</a>
+                            |<a href="">評価記事</a>
                         </p>
                     </div>
                     <div class="rank-list__cell cell-4">
